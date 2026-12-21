@@ -4,18 +4,74 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#07090d" />
-<meta name="description" content="HexTube — Universal downloader + client-side video editor. Zero uploads." />
+<meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f0f3f8" media="(prefers-color-scheme: light)" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="HexTube" />
+<meta name="description" content="HexTube — Universal downloader + client-side video editor. Zero uploads." />
 <title>HexTube — Downloader &amp; Editor</title>
 
-<!-- Complete PWA Manifest for Modern Browsers (maskable icons, scope, theme colors, display modes, shortcuts) -->
-<link rel="manifest" id="pwaManifest" href='data:application/manifest+json,{"name":"HexTube — Downloader & Editor","short_name":"HexTube","description":"Universal downloader + client-side video editor. Zero uploads.","id":"./","start_url":"./","scope":"./","display":"standalone","display_override":["window-controls-overlay","standalone","minimal-ui","browser"],"orientation":"any","background_color":"%2307090d","theme_color":"%2307090d","lang":"en","dir":"ltr","categories":["utilities","multimedia","productivity"],"icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2740%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M96 18 168 60v72L96 174 24 132V60z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M96 42 146 72v48L96 150 46 120V72z%27/%3E%3Cpath fill=%27%2300b3ff%27 d=%27M96 64 124 80v32L96 128 68 112V80z%27/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 40 470 160v192L256 472 42 352V160z%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 104 398 184v144L256 408 114 328V184z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M256 144 360 202v108L256 368 152 310V202z%27/%3E%3Cpath fill=%27%2300b3ff%27 d=%27M256 184 320 220v72L256 328 192 292V220z%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"maskable"}],"shortcuts":[{"name":"Video Downloader","short_name":"Video","description":"Download video in MP4 or WebM","url":"./?mode=video","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2724%27 fill=%27%230f151d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M36 28l34 20-34 20z%27/%3E%3C/svg%3E","sizes":"96x96","type":"image/svg+xml"}]},{"name":"Audio Extractor","short_name":"Audio","description":"Extract MP3, M4A, Opus, or FLAC audio","url":"./?mode=audio","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2724%27 fill=%27%230f151d%27/%3E%3Cpath fill=%27%2300b3ff%27 d=%27M58 24v34.5a11 11 0 1 1-6-9.8V32L34 36v28.5a11 11 0 1 1-6-9.8V30l30-6z%27/%3E%3C/svg%3E","sizes":"96x96","type":"image/svg+xml"}]}]}' />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M96 18 168 60v72L96 174 24 132V60z'/%3E%3C/svg%3E" />
-
+<!-- Upgraded PWA Manifest (maskable icons, scope, theme colors, display modes, shortcuts) -->
+<link rel="manifest" href='data:application/manifest+json,{
+  "id": "./",
+  "name": "HexTube — Downloader & Editor",
+  "short_name": "HexTube",
+  "description": "Universal media downloader and zero-upload client-side video editor powered by ffmpeg.wasm.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "%2307090d",
+  "theme_color": "%2307090d",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["multimedia", "utilities", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2742%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M96 18 172 62v68l-76 44-76-44V62z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M96 34 158 70v52l-62 36-62-36V70z%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M82 72l42 24-42 24z%27/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 48 456 164v184L256 464 56 348V164z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M256 90 420 185v142L256 422 92 327V185z%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M218 192l112 64-112 64z%27/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 96 394 176v160L256 416 118 336V176z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M256 130 364 192v128L256 382 148 320V192z%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M228 212l82 44-82 44z%27/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Download Video",
+      "short_name": "Video",
+      "description": "Open HexTube in Video download mode",
+      "url": "./?mode=video"
+    },
+    {
+      "name": "Download Audio",
+      "short_name": "Audio",
+      "description": "Open HexTube in Audio download mode",
+      "url": "./?mode=audio"
+    },
+    {
+      "name": "Video Editor",
+      "short_name": "Editor",
+      "description": "Jump straight to the client-side video editor",
+      "url": "./#editorCard"
+    }
+  ]
+}' />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M256 48 456 164v184L256 464 56 348V164z'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
 
 <script>
@@ -163,35 +219,6 @@ body::before{
 .hero{ text-align:center; padding: 6px 4px 0; }
 .hero h2{ margin:0 0 6px; font-size:22px; font-weight:800; letter-spacing:-.4px; }
 .hero p{ margin:0; color:var(--text-dim); font-size:13.5px; }
-
-/* PWA Install Notification Banner (follows System Theme UI variables) */
-.pwa-install-banner{
-  display:flex; align-items:center; gap:12px; padding:12px 14px;
-  border-radius:var(--radius);
-  background: linear-gradient(180deg, var(--card-overlay-top), var(--card-overlay-bottom)), var(--card-bg);
-  border:1px solid var(--accent);
-  box-shadow: 0 12px 32px var(--accent-glow), var(--shadow);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  animation: fadeUp .3s ease both;
-}
-.pwa-install-icon{
-  width:40px; height:40px; flex:0 0 auto; border-radius:12px;
-  display:grid; place-items:center;
-  background:var(--accent-soft); color:var(--accent); font-size:18px;
-}
-.pwa-install-meta{ min-width:0; flex:1; }
-.pwa-install-meta strong{ display:block; font-size:14px; font-weight:800; color:var(--text); }
-.pwa-install-meta span{ display:block; font-size:12px; color:var(--text-dim); }
-.pwa-install-actions{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
-.btn-pwa-install{
-  padding:8px 14px; border:0; border-radius:10px;
-  font-family:inherit; font-size:12.5px; font-weight:800;
-  color:var(--on-accent); background:linear-gradient(150deg, var(--accent), var(--accent-2));
-  cursor:pointer; box-shadow:0 4px 14px var(--accent-glow);
-  display:inline-flex; align-items:center; gap:6px;
-}
-.btn-pwa-install:active{ transform:scale(.96); }
 
 .field-label{
   display:block; font-size:11.5px; font-weight:700; letter-spacing:1.4px;
@@ -531,25 +558,6 @@ input[type="range"]::-moz-range-thumb{
 
 <main class="wrap">
 
-  <!-- PWA Install Notification Banner -->
-  <div id="pwaInstallBanner" class="pwa-install-banner hidden" role="status" aria-live="polite">
-    <div class="pwa-install-icon" aria-hidden="true">
-      <i class="fa-solid fa-download"></i>
-    </div>
-    <div class="pwa-install-meta">
-      <strong>Install HexTube</strong>
-      <span>Add to your home screen for quick, standalone access.</span>
-    </div>
-    <div class="pwa-install-actions">
-      <button id="pwaInstallBtn" class="btn-pwa-install" type="button">
-        <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Install</span>
-      </button>
-      <button id="pwaDismissBtn" class="icon-btn small" type="button" aria-label="Dismiss install notification">
-        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
-    </div>
-  </div>
-
   <div class="hero">
     <h2>Grab it in one tap <i class="fa-solid fa-arrow-down-long" aria-hidden="true"></i></h2>
     <p>YouTube · Instagram · TikTok · Facebook · Twitter · Pinterest · Vimeo · SoundCloud · Twitch · Bluesky · Reddit — video, audio, or full post.</p>
@@ -670,7 +678,7 @@ input[type="range"]::-moz-range-thumb{
     </div>
   </section>
 
-  <section class="card editor-card">
+  <section id="editorCard" class="card editor-card">
     <div class="row-between">
       <h2><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Video Editor</h2>
       <span id="editorBadge" class="theme-current" style="display:none;">ready</span>
@@ -845,7 +853,7 @@ input[type="range"]::-moz-range-thumb{
 
 <footer class="app-footer">
   <p>
-    <strong>HexTube Downloader</strong>  · Zero uploads · Client-side ffmpeg<br />
+    <strong>HexTube Downloader</strong> · Zero uploads · Client-side ffmpeg<br />
     Only download content you own or have permission to save. Respect creators and the
     YouTube Terms of Service. <strong>Developed By 𓋹•HexSleuth•𓃠 </strong> 
   </p>
@@ -928,81 +936,6 @@ input[type="range"]::-moz-range-thumb{
 
   window.__applyMode = applyMode;
   window.__toggleMode = toggle;
-})();
-</script>
-
-<!-- ============================== PWA INSTALL & SW ============================== -->
-<script>
-(function pwaSupport() {
-  var deferredPrompt = null;
-  var DISMISS_KEY = "hextube.pwa.dismissed";
-
-  if ("serviceWorker" in navigator) {
-    var swCode = [
-      "const CACHE_NAME = 'hextube-pwa-v1';",
-      "self.addEventListener('install', (e) => { self.skipWaiting(); });",
-      "self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });",
-      "self.addEventListener('fetch', (e) => {",
-      "  if (e.request.method !== 'GET') return;",
-      "  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));",
-      "});"
-    ].join("\n");
-    try {
-      var swBlob = new Blob([swCode], { type: "text/javascript" });
-      var swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(function () {});
-    } catch (e) {}
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var banner = document.getElementById("pwaInstallBanner");
-    var installBtn = document.getElementById("pwaInstallBtn");
-    var dismissBtn = document.getElementById("pwaDismissBtn");
-    if (!banner || !installBtn || !dismissBtn) return;
-
-    function isStandalone() {
-      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-        window.navigator.standalone === true;
-    }
-
-    function showBanner() {
-      if (isStandalone()) return;
-      try { if (sessionStorage.getItem(DISMISS_KEY) === "1") return; } catch (e) {}
-      banner.classList.remove("hidden");
-    }
-
-    window.addEventListener("beforeinstallprompt", function (e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      showBanner();
-    });
-
-    installBtn.addEventListener("click", function () {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function () {
-        deferredPrompt = null;
-        banner.classList.add("hidden");
-      });
-    });
-
-    dismissBtn.addEventListener("click", function () {
-      banner.classList.add("hidden");
-      try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
-    });
-
-    window.addEventListener("appinstalled", function () {
-      deferredPrompt = null;
-      banner.classList.add("hidden");
-    });
-
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var m = params.get("mode");
-      if (m === "audio" && document.getElementById("modeAudio")) document.getElementById("modeAudio").click();
-      else if (m === "video" && document.getElementById("modeVideo")) document.getElementById("modeVideo").click();
-    } catch (e) {}
-  });
 })();
 </script>
 
@@ -1726,6 +1659,7 @@ input[type="range"]::-moz-range-thumb{
     return pool[0];
   }
 
+  /* ============================== PIPED ============================== */
   async function tryPiped(videoId, mode, quality) {
     var instances = await getPipedInstances();
     setStatus("Searching Piped (" + instances.length + " instances)…", "info");
@@ -1822,6 +1756,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== INVIDIOUS ============================== */
   async function tryInvidious(videoId, mode, quality) {
     var instances = await getInvidiousInstances();
     setStatus("Searching Invidious (" + instances.length + " instances)…", "info");
@@ -1920,6 +1855,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== COBALT ============================== */
   function buildCobaltPayload(rawUrl, mode) {
     var finalUrl = rawUrl;
     if (detectPlatform(rawUrl) === "instagram") {
@@ -2067,6 +2003,7 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("unexpected status: " + json.status);
   }
 
+  /* ============================== TIKWM (TikTok) ============================== */
   async function tryTikwm(rawUrl, mode) {
     setStatus("Trying tikwm.com…", "info");
     var api = TIKWM_ENDPOINT + "?url=" + encodeURIComponent(rawUrl) + "&hd=1";
@@ -2135,6 +2072,7 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
+  /* ============================== FXTWITTER ============================== */
   async function tryFxTwitter(rawUrl, mode) {
     var id = extractTweetId(rawUrl);
     if (!id) throw new Error("invalid tweet URL");
@@ -2207,6 +2145,7 @@ input[type="range"]::-moz-range-thumb{
     throw lastErr || new Error("fxtwitter failed");
   }
 
+  /* ============================== INSTAGRAM ============================== */
   var INSTAGRAM_MOBILE_UA = "Instagram 275.0.0.27.98 Android (33/13; 280dpi; 720x1423; Xiaomi; Redmi 7; onclite; qcom; en_US; 458229237)";
   var INSTAGRAM_WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36";
   var INSTAGRAM_APP_ID = "936619743392459";
@@ -2679,6 +2618,7 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
+  /* ============================== PINTEREST ============================== */
   async function scrapePinterest(rawUrl, mode) {
     var id = extractPinterestId(rawUrl);
     if (!id) throw new Error("invalid Pinterest URL");
@@ -2735,6 +2675,7 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("Pinterest scrape failed on all proxies");
   }
 
+  /* ============================== FACEBOOK ============================== */
   async function scrapeFacebook(rawUrl, mode) {
     var fbUrl = String(rawUrl).replace("web.facebook.com", "www.facebook.com").replace("m.facebook.com", "www.facebook.com");
 
@@ -2799,6 +2740,7 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("Facebook scrape failed");
   }
 
+  /* ============================== BLUESKY ============================== */
   async function tryBluesky(rawUrl, mode) {
     var parts = extractBlueskyPost(rawUrl);
     if (!parts) throw new Error("invalid Bluesky URL");
@@ -2877,6 +2819,7 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("no downloadable Bluesky content");
   }
 
+  /* ============================== REDDIT ============================== */
   async function tryReddit(rawUrl, mode) {
     var id = extractRedditId(rawUrl);
     if (!id) throw new Error("invalid Reddit URL");
@@ -2944,6 +2887,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== SOUNDCLOUD ============================== */
   var _scClientId = null;
   async function getSoundcloudClientId() {
     if (_scClientId) return _scClientId;
@@ -3040,6 +2984,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== TWITCH ============================== */
   async function tryTwitch(rawUrl, mode) {
     var clipId = extractTwitchClip(rawUrl);
     if (!clipId) throw new Error("invalid Twitch clip URL");
@@ -3109,6 +3054,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== VIMEO ============================== */
   async function tryVimeo(rawUrl, mode) {
     var id = extractVimeoId(rawUrl);
     if (!id) throw new Error("invalid Vimeo URL");
@@ -3166,6 +3112,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== STREAMABLE ============================== */
   async function tryStreamable(rawUrl, mode) {
     var id = extractStreamableId(rawUrl);
     if (!id) throw new Error("invalid Streamable URL");
@@ -3204,6 +3151,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== DAILYMOTION ============================== */
   var _dmToken = null;
   var _dmTokenExpiry = 0;
   async function getDailymotionToken() {
@@ -3268,6 +3216,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== SNAPCHAT ============================== */
   async function trySnapchat(rawUrl, mode) {
     var parts = extractSnapchatPart(rawUrl);
     if (!parts) throw new Error("invalid Snapchat URL");
@@ -3336,6 +3285,7 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("could not parse Snapchat page");
   }
 
+  /* ============================== LOOM ============================== */
   async function tryLoom(rawUrl, mode) {
     var id = extractLoomId(rawUrl);
     if (!id) throw new Error("invalid Loom URL");
@@ -3370,6 +3320,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== TUMBLR ============================== */
   async function tryTumblr(rawUrl, mode) {
     var parts = extractTumblr(rawUrl);
     if (!parts || !parts.user) throw new Error("invalid Tumblr URL");
@@ -3439,6 +3390,7 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("unsupported Tumblr post");
   }
 
+  /* ============================== BILIBILI ============================== */
   async function tryBilibili(rawUrl, mode) {
     var parts = extractBilibili(rawUrl);
     if (!parts) throw new Error("invalid Bilibili URL");
@@ -3508,6 +3460,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== VK ============================== */
   async function tryVk(rawUrl, mode) {
     var parts = extractVk(rawUrl);
     if (!parts) throw new Error("invalid VK URL");
@@ -3558,6 +3511,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== OK.RU ============================== */
   async function tryOk(rawUrl, mode) {
     var parts = extractOk(rawUrl);
     if (!parts) throw new Error("invalid OK.ru URL");
@@ -3595,6 +3549,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== NEWGROUNDS ============================== */
   async function tryNewgrounds(rawUrl, mode) {
     var parts = extractNewgrounds(rawUrl);
     if (!parts) throw new Error("invalid Newgrounds URL");
@@ -3655,6 +3610,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== RUTUBE ============================== */
   async function tryRutube(rawUrl, mode) {
     var parts = extractRutube(rawUrl);
     if (!parts) throw new Error("invalid Rutube URL");
@@ -3691,6 +3647,7 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
+  /* ============================== ORCHESTRATOR ============================== */
   function requestDownload(rawUrl) {
     var platform = detectPlatform(rawUrl);
     var mode = state.mode;
@@ -4016,6 +3973,7 @@ input[type="range"]::-moz-range-thumb{
     return Promise.reject(new Error("Unsupported URL. Supported: YouTube, TikTok, Twitter/X, Instagram, Facebook, Pinterest, Reddit, Vimeo, SoundCloud, Twitch, Bluesky, Dailymotion, Streamable, Snapchat, Loom, Tumblr, Bilibili, VK, OK.ru, Newgrounds, Rutube."));
   }
 
+  /* ============================== SAVING ============================== */
   function saveBlob(blob, filename) {
     var objectUrl = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -4111,6 +4069,7 @@ input[type="range"]::-moz-range-thumb{
     return result.res.blob();
   }
 
+  /* ============================== FFMPEG ============================== */
   var ffmpegInstance = null;
   var ffmpegLoadingPromise = null;
   var ffmpegWorkerBlobURL = null;
@@ -4591,54 +4550,88 @@ input[type="range"]::-moz-range-thumb{
     setStatus("");
   }
 
-  const THEMES = [
-    'corporate', 'cupcake', 'bumblebee', 'emerald', 'synthwave',
-    'retro', 'cyberpunk', 'valentine', 'halloween', 'garden',
-    'forest', 'aqua', 'lofi', 'pastel', 'fantasy',
-    'wireframe', 'black', 'luxury', 'dracula', 'cmyk',
-    'autumn', 'business', 'acid', 'lemonade', 'night',
-    'coffee', 'winter', 'dim', 'nord', 'sunset',
-    'caramellatte', 'abyss', 'silk'
-  ];
+  /* =====================================================================
+     THEMES (72 themes + custom palette)
+     ===================================================================== */
+  var THEME_SWATCHES = {
+    hex:           ['#38e0b0', '#2bbf96', '#7c6cff', '#141b2a'],
+    corporate:     ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'],
+    cupcake:       ['#65c3c8', '#ef9fbc', '#eeaf3a', '#291334'],
+    bumblebee:     ['#e0a82e', '#f9d72f', '#181830', '#181830'],
+    emerald:       ['#66cc8a', '#377cfb', '#ea5234', '#333c4d'],
+    synthwave:     ['#e779c1', '#58c7f3', '#f3cc30', '#20134e'],
+    retro:         ['#ef9995', '#a4cbb4', '#ebdc99', '#7d7259'],
+    cyberpunk:     ['#ff7598', '#75d1f0', '#c07eec', '#423f00'],
+    valentine:     ['#e96d7b', '#a991f7', '#88dbdd', '#af4670'],
+    halloween:     ['#f28c18', '#6d3a9c', '#51a800', '#1b1d1d'],
+    garden:        ['#5c7f67', '#ecf4e7', '#fae5e5', '#5d5656'],
+    forest:        ['#1eb854', '#1fd65f', '#d99330', '#110e0e'],
+    aqua:          ['#09ecf3', '#966fb3', '#ffe999', '#3b8ea5'],
+    lofi:          ['#808080', '#4d4d4d', '#1a1a1a', '#000000'],
+    pastel:        ['#d1c1d7', '#f6cbd1', '#b4e9d6', '#70acc7'],
+    fantasy:       ['#6e0b75', '#007ebd', '#f8860d', '#1f2937'],
+    wireframe:     ['#b8b8b8', '#b8b8b8', '#b8b8b8', '#ebebeb'],
+    black:         ['#333333', '#333333', '#333333', '#141414'],
+    luxury:        ['#ffffff', '#152747', '#513448', '#331800'],
+    dracula:       ['#ff79c6', '#bd93f9', '#ffb86c', '#414558'],
+    cmyk:          ['#45aeee', '#e8488a', '#fff232', '#1a1a1a'],
+    autumn:        ['#8c0327', '#d85251', '#d59b6a', '#826a5c'],
+    business:      ['#1c4e80', '#7c909a', '#ea6947', '#23282e'],
+    acid:          ['#ff00ff', '#ff7f00', '#c4ff00', '#150f82'],
+    lemonade:      ['#519903', '#e9e92e', '#f7f9ca', '#191a3f'],
+    night:         ['#38bdf8', '#818cf8', '#f472b6', '#1e293b'],
+    coffee:        ['#db924b', '#263e3f', '#10576d', '#120c12'],
+    winter:        ['#047aff', '#463aa2', '#c148ac', '#021431'],
+    dim:           ['#9ca3af', '#6b7280', '#4b5563', '#374151'],
+    nord:          ['#5e81ac', '#81a1c1', '#88c0d0', '#4c566a'],
+    sunset:        ['#ff865b', '#fd6f9c', '#b387fa', '#1b1626'],
+    caramellatte:  ['#d18f50', '#8e6844', '#b25828', '#3b2c23'],
+    abyss:         ['#0077b6', '#00b4d8', '#90e0ef', '#03045e'],
+    silk:          ['#ffc2d4', '#ffb5a7', '#fcd5ce', '#e8e8e4'],
+    midnight:      ['#6366f1', '#22d3ee', '#f59e0b', '#0b1020'],
+    ocean:         ['#0ea5e9', '#14b8a6', '#f97316', '#082f49'],
+    lavender:      ['#a78bfa', '#f0abfc', '#fbcfe8', '#221c35'],
+    mint:          ['#34d399', '#22d3ee', '#a3e635', '#0f2e26'],
+    rose:          ['#fb7185', '#f472b6', '#fda4af', '#2a0d18'],
+    sand:          ['#d4a373', '#ccd5ae', '#faedcd', '#3f3a33'],
+    berry:         ['#be185d', '#7c3aed', '#f59e0b', '#1a0b14'],
+    neon:          ['#00ffc8', '#ff00a0', '#f9f871', '#0a0a12'],
+    vintage:       ['#b5838d', '#6d6875', '#e5989b', '#2f2a2e'],
+    graphite:      ['#6b7280', '#9ca3af', '#f59e0b', '#111318'],
+    sakura:        ['#f472b6', '#c084fc', '#fda4af', '#2b1b26'],
+    deepsea:       ['#1e40af', '#0891b2', '#22d3ee', '#04121f'],
+    mocha:         ['#a16207', '#78350f', '#d97706', '#1c1412'],
+    citrus:        ['#84cc16', '#facc15', '#fb923c', '#1a1d0e'],
+    arctic:        ['#38bdf8', '#a5b4fc', '#e0f2fe', '#0f172a'],
+    ember:         ['#ef4444', '#f97316', '#facc15', '#1a0f0a'],
+    jade:          ['#10b981', '#059669', '#a7f3d0', '#08201a'],
+    plum:          ['#9333ea', '#db2777', '#f0abfc', '#1c0f24'],
+    sky:           ['#0ea5e9', '#7dd3fc', '#e0f2fe', '#0c1b2a'],
+    terracotta:    ['#c2410c', '#ea580c', '#fbbf24', '#2a1a12'],
+    galaxy:        ['#8b5cf6', '#ec4899', '#22d3ee', '#0a0518'],
+    monochrome:    ['#ffffff', '#a3a3a3', '#525252', '#0a0a0a'],
+    sunrise:       ['#fb923c', '#fbbf24', '#fda4af', '#2b1a12'],
+    evergreen:     ['#22c55e', '#84cc16', '#facc15', '#07130c'],
+    cotton:        ['#f9a8d4', '#c4b5fd', '#a7f3d0', '#fdf2f8'],
+    cloud:         ['#60a5fa', '#a78bfa', '#f472b6', '#f8fafc'],
+    paper:         ['#2563eb', '#64748b', '#0d9488', '#f5f5f4'],
+    obsidian:      ['#f59e0b', '#f43f5e', '#38bdf8', '#0c0c11'],
+    cactus:        ['#7cb518', '#f2c14e', '#f78154', '#1e2a1a'],
+    coral:         ['#ff6b6b', '#4ecdc4', '#ffe66d', '#1a1420'],
+    royal:         ['#7c3aed', '#2563eb', '#f59e0b', '#0f0a24'],
+    blush:         ['#f4acb7', '#9d8189', '#ffcad4', '#2b2024'],
+    twilight:      ['#8b5cf6', '#06b6d4', '#fb7185', '#141026'],
+    bamboo:        ['#4d7c0f', '#a3e635', '#fbbf24', '#0f1a0a'],
+    frost:         ['#93c5fd', '#c7d2fe', '#bae6fd', '#0b1220'],
+    magma:         ['#dc2626', '#f97316', '#fde047', '#150a08'],
+    opal:          ['#a5f3fc', '#ddd6fe', '#fbcfe8', '#151a24'],
+    toffee:        ['#b45309', '#92400e', '#fcd34d', '#1a1210']
+  };
+
+  const THEMES = Object.keys(THEME_SWATCHES);
 
   let currentTheme = 'corporate';
   let customColors = {};
-
-  const THEME_SWATCHES = {
-    corporate: ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'],
-    cupcake: ['#65c3c8', '#ef9fbc', '#eeaf3a', '#291334'],
-    bumblebee: ['#e0a82e', '#f9d72f', '#181830', '#181830'],
-    emerald: ['#66cc8a', '#377cfb', '#ea5234', '#333c4d'],
-    synthwave: ['#e779c1', '#58c7f3', '#f3cc30', '#20134e'],
-    retro: ['#ef9995', '#a4cbb4', '#ebdc99', '#7d7259'],
-    cyberpunk: ['#ff7598', '#75d1f0', '#c07eec', '#423f00'],
-    valentine: ['#e96d7b', '#a991f7', '#88dbdd', '#af4670'],
-    halloween: ['#f28c18', '#6d3a9c', '#51a800', '#1b1d1d'],
-    garden: ['#5c7f67', '#ecf4e7', '#fae5e5', '#5d5656'],
-    forest: ['#1eb854', '#1fd65f', '#d99330', '#110e0e'],
-    aqua: ['#09ecf3', '#966fb3', '#ffe999', '#3b8ea5'],
-    lofi: ['#808080', '#4d4d4d', '#1a1a1a', '#000000'],
-    pastel: ['#d1c1d7', '#f6cbd1', '#b4e9d6', '#70acc7'],
-    fantasy: ['#6e0b75', '#007ebd', '#f8860d', '#1f2937'],
-    wireframe: ['#b8b8b8', '#b8b8b8', '#b8b8b8', '#ebebeb'],
-    black: ['#333333', '#333333', '#333333', '#141414'],
-    luxury: ['#ffffff', '#152747', '#513448', '#331800'],
-    dracula: ['#ff79c6', '#bd93f9', '#ffb86c', '#414558'],
-    cmyk: ['#45aeee', '#e8488a', '#fff232', '#1a1a1a'],
-    autumn: ['#8c0327', '#d85251', '#d59b6a', '#826a5c'],
-    business: ['#1c4e80', '#7c909a', '#ea6947', '#23282e'],
-    acid: ['#ff00ff', '#ff7f00', '#c4ff00', '#150f82'],
-    lemonade: ['#519903', '#e9e92e', '#f7f9ca', '#191a3f'],
-    night: ['#38bdf8', '#818cf8', '#f472b6', '#1e293b'],
-    coffee: ['#db924b', '#263e3f', '#10576d', '#120c12'],
-    winter: ['#047aff', '#463aa2', '#c148ac', '#021431'],
-    dim: ['#9ca3af', '#6b7280', '#4b5563', '#374151'],
-    nord: ['#5e81ac', '#81a1c1', '#88c0d0', '#4c566a'],
-    sunset: ['#ff865b', '#fd6f9c', '#b387fa', '#1b1626'],
-    caramellatte: ['#d18f50', '#8e6844', '#b25828', '#3b2c23'],
-    abyss: ['#0077b6', '#00b4d8', '#90e0ef', '#03045e'],
-    silk: ['#ffc2d4', '#ffb5a7', '#fcd5ce', '#e8e8e4']
-  };
 
   function hexToRgb(hex) {
     var h = String(hex || '').replace('#', '').trim();
@@ -4923,6 +4916,7 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
+  /* ============================== WAKE LOCK ============================== */
   var wakeLockSentinel = null;
   async function acquireWakeLock() {
     if (!("wakeLock" in navigator)) return;
@@ -4941,6 +4935,7 @@ input[type="range"]::-moz-range-thumb{
     if (document.visibilityState === "visible" && Editor.busy) acquireWakeLock();
   });
 
+  /* ============================== EDITOR ============================== */
   var Editor = {
     files: [], op: null, busy: false, results: [],
 
