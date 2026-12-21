@@ -6273,5 +6273,55 @@ if (document.addEventListener) {
     });
 }
 </script>
+
+<script>
+function updateManifestAndMeta(palette) {
+  const iconSrc = buildIconDataUrl(palette);
+
+  // Keep top bar & theme color synced with the active System Theme
+  applyTopBarMeta(palette);
+
+  let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+  if (!appleIcon) {
+    appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    document.head.appendChild(appleIcon);
+  }
+  appleIcon.href = iconSrc;
+
+  const bannerIcon = document.getElementById('pwaWidgetIcon');
+  if (bannerIcon) bannerIcon.src = iconSrc;
+}
+
+syncPWATheme = updateManifestAndMeta;
+
+const initialPalette = buildEffectivePalette(currentTheme, customColors);
+updateManifestAndMeta(initialPalette);
+
+// Register Service Worker with automatic upgrade handling
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  navigator.serviceWorker.register('./sw.js', { scope: './' })
+    .then((reg) => {
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            newWorker.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
+      });
+    })
+    .catch((err) => console.warn('SW registration failed:', err));
+}
+</script>
+  
 </body>
 </html>
