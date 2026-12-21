@@ -1,15 +1,16 @@
-const CACHE_VERSION = 'hextube-pwa-v1';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json'
-];
+const CACHE_NAME = 'hextube-pwa-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) =>
+      // Cache individually so one missing asset never breaks SW install
+      Promise.allSettled([
+        cache.add('./'),
+        cache.add('./index.html'),
+        cache.add('./manifest.json')
+      ])
+    )
   );
-  // Wait for message or activate immediately
   self.skipWaiting();
 });
 
@@ -18,19 +19,11 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_VERSION)
+          .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
-});
-
-// Allow the page to trigger an immediate upgrade
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -38,33 +31,34 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Skip cross-origin API/media requests
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML navigations so updates arrive promptly
+  // Network-first for HTML pages
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put('./index.html', copy));
-          return res;
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          }
+          return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
     );
     return;
   }
 
-  // Cache-first for same-origin static assets
+  // Cache-first for static same-origin assets
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+      return fetch(request).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
-        return res;
+        return response;
       });
     })
   );
