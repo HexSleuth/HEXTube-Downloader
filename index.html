@@ -11,9 +11,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="HexTube" />
 <title>HexTube — Downloader &amp; Editor</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M256 40 470 160v192L256 472 42 352V160z'/%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M256 88 424 184v144L256 424 88 328V184z'/%3E%3C/svg%3E" />
-<link rel="manifest" href='data:application/manifest+json,{"id":"./","name":"HexTube — Downloader & Editor","short_name":"HexTube","description":"Universal media downloader and client-side video editor. Zero uploads.","lang":"en","dir":"ltr","start_url":"./","scope":"./","display":"standalone","display_override":["window-controls-overlay","standalone","minimal-ui","browser"],"orientation":"portrait-primary","background_color":"%2307090d","theme_color":"%2307090d","categories":["multimedia","utilities","productivity"],"prefer_related_applications":false,"icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%2796%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 40 470 160v192L256 472 42 352V160z%27/%3E%3C/svg%3E","sizes":"192x192 512x512","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 106 396 186v140L256 406 116 326V186z%27/%3E%3C/svg%3E","sizes":"192x192 512x512","type":"image/svg+xml","purpose":"maskable"}],"shortcuts":[{"name":"Download Video","short_name":"Video","description":"Open HexTube in Video mode","url":"./?mode=video"},{"name":"Extract Audio","short_name":"Audio","description":"Open HexTube in Audio mode","url":"./?mode=audio"}],"share_target":{"action":"./","method":"GET","params":{"title":"title","text":"text","url":"url"}}}' />
+
+<!-- Complete PWA Manifest for Modern Browsers (maskable icons, scope, theme colors, display modes, shortcuts) -->
+<link rel="manifest" id="pwaManifest" href='data:application/manifest+json,{"name":"HexTube — Downloader & Editor","short_name":"HexTube","description":"Universal downloader + client-side video editor. Zero uploads.","id":"./","start_url":"./","scope":"./","display":"standalone","display_override":["window-controls-overlay","standalone","minimal-ui","browser"],"orientation":"any","background_color":"%2307090d","theme_color":"%2307090d","lang":"en","dir":"ltr","categories":["utilities","multimedia","productivity"],"icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2740%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M96 18 168 60v72L96 174 24 132V60z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M96 42 146 72v48L96 150 46 120V72z%27/%3E%3Cpath fill=%27%2300b3ff%27 d=%27M96 64 124 80v32L96 128 68 112V80z%27/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 40 470 160v192L256 472 42 352V160z%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any"},{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 104 398 184v144L256 408 114 328V184z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M256 144 360 202v108L256 368 152 310V202z%27/%3E%3Cpath fill=%27%2300b3ff%27 d=%27M256 184 320 220v72L256 328 192 292V220z%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"maskable"}],"shortcuts":[{"name":"Video Downloader","short_name":"Video","description":"Download video in MP4 or WebM","url":"./?mode=video","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2724%27 fill=%27%230f151d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M36 28l34 20-34 20z%27/%3E%3C/svg%3E","sizes":"96x96","type":"image/svg+xml"}]},{"name":"Audio Extractor","short_name":"Audio","description":"Extract MP3, M4A, Opus, or FLAC audio","url":"./?mode=audio","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2724%27 fill=%27%230f151d%27/%3E%3Cpath fill=%27%2300b3ff%27 d=%27M58 24v34.5a11 11 0 1 1-6-9.8V32L34 36v28.5a11 11 0 1 1-6-9.8V30l30-6z%27/%3E%3C/svg%3E","sizes":"96x96","type":"image/svg+xml"}]}]}' />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M96 18 168 60v72L96 174 24 132V60z'/%3E%3C/svg%3E" />
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
 
 <script>
@@ -161,6 +163,35 @@ body::before{
 .hero{ text-align:center; padding: 6px 4px 0; }
 .hero h2{ margin:0 0 6px; font-size:22px; font-weight:800; letter-spacing:-.4px; }
 .hero p{ margin:0; color:var(--text-dim); font-size:13.5px; }
+
+/* PWA Install Notification Banner (follows System Theme UI variables) */
+.pwa-install-banner{
+  display:flex; align-items:center; gap:12px; padding:12px 14px;
+  border-radius:var(--radius);
+  background: linear-gradient(180deg, var(--card-overlay-top), var(--card-overlay-bottom)), var(--card-bg);
+  border:1px solid var(--accent);
+  box-shadow: 0 12px 32px var(--accent-glow), var(--shadow);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  animation: fadeUp .3s ease both;
+}
+.pwa-install-icon{
+  width:40px; height:40px; flex:0 0 auto; border-radius:12px;
+  display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent); font-size:18px;
+}
+.pwa-install-meta{ min-width:0; flex:1; }
+.pwa-install-meta strong{ display:block; font-size:14px; font-weight:800; color:var(--text); }
+.pwa-install-meta span{ display:block; font-size:12px; color:var(--text-dim); }
+.pwa-install-actions{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.btn-pwa-install{
+  padding:8px 14px; border:0; border-radius:10px;
+  font-family:inherit; font-size:12.5px; font-weight:800;
+  color:var(--on-accent); background:linear-gradient(150deg, var(--accent), var(--accent-2));
+  cursor:pointer; box-shadow:0 4px 14px var(--accent-glow);
+  display:inline-flex; align-items:center; gap:6px;
+}
+.btn-pwa-install:active{ transform:scale(.96); }
 
 .field-label{
   display:block; font-size:11.5px; font-weight:700; letter-spacing:1.4px;
@@ -499,6 +530,25 @@ input[type="range"]::-moz-range-thumb{
 </header>
 
 <main class="wrap">
+
+  <!-- PWA Install Notification Banner -->
+  <div id="pwaInstallBanner" class="pwa-install-banner hidden" role="status" aria-live="polite">
+    <div class="pwa-install-icon" aria-hidden="true">
+      <i class="fa-solid fa-download"></i>
+    </div>
+    <div class="pwa-install-meta">
+      <strong>Install HexTube</strong>
+      <span>Add to your home screen for quick, standalone access.</span>
+    </div>
+    <div class="pwa-install-actions">
+      <button id="pwaInstallBtn" class="btn-pwa-install" type="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Install</span>
+      </button>
+      <button id="pwaDismissBtn" class="icon-btn small" type="button" aria-label="Dismiss install notification">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
 
   <div class="hero">
     <h2>Grab it in one tap <i class="fa-solid fa-arrow-down-long" aria-hidden="true"></i></h2>
@@ -878,6 +928,81 @@ input[type="range"]::-moz-range-thumb{
 
   window.__applyMode = applyMode;
   window.__toggleMode = toggle;
+})();
+</script>
+
+<!-- ============================== PWA INSTALL & SW ============================== -->
+<script>
+(function pwaSupport() {
+  var deferredPrompt = null;
+  var DISMISS_KEY = "hextube.pwa.dismissed";
+
+  if ("serviceWorker" in navigator) {
+    var swCode = [
+      "const CACHE_NAME = 'hextube-pwa-v1';",
+      "self.addEventListener('install', (e) => { self.skipWaiting(); });",
+      "self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });",
+      "self.addEventListener('fetch', (e) => {",
+      "  if (e.request.method !== 'GET') return;",
+      "  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));",
+      "});"
+    ].join("\n");
+    try {
+      var swBlob = new Blob([swCode], { type: "text/javascript" });
+      var swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(function () {});
+    } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var banner = document.getElementById("pwaInstallBanner");
+    var installBtn = document.getElementById("pwaInstallBtn");
+    var dismissBtn = document.getElementById("pwaDismissBtn");
+    if (!banner || !installBtn || !dismissBtn) return;
+
+    function isStandalone() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+    }
+
+    function showBanner() {
+      if (isStandalone()) return;
+      try { if (sessionStorage.getItem(DISMISS_KEY) === "1") return; } catch (e) {}
+      banner.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      showBanner();
+    });
+
+    installBtn.addEventListener("click", function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        banner.classList.add("hidden");
+      });
+    });
+
+    dismissBtn.addEventListener("click", function () {
+      banner.classList.add("hidden");
+      try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      banner.classList.add("hidden");
+    });
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var m = params.get("mode");
+      if (m === "audio" && document.getElementById("modeAudio")) document.getElementById("modeAudio").click();
+      else if (m === "video" && document.getElementById("modeVideo")) document.getElementById("modeVideo").click();
+    } catch (e) {}
+  });
 })();
 </script>
 
@@ -1601,7 +1726,6 @@ input[type="range"]::-moz-range-thumb{
     return pool[0];
   }
 
-  /* ============================== PIPED ============================== */
   async function tryPiped(videoId, mode, quality) {
     var instances = await getPipedInstances();
     setStatus("Searching Piped (" + instances.length + " instances)…", "info");
@@ -1698,7 +1822,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== INVIDIOUS ============================== */
   async function tryInvidious(videoId, mode, quality) {
     var instances = await getInvidiousInstances();
     setStatus("Searching Invidious (" + instances.length + " instances)…", "info");
@@ -1797,7 +1920,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== COBALT ============================== */
   function buildCobaltPayload(rawUrl, mode) {
     var finalUrl = rawUrl;
     if (detectPlatform(rawUrl) === "instagram") {
@@ -1945,7 +2067,6 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("unexpected status: " + json.status);
   }
 
-  /* ============================== TIKWM (TikTok) ============================== */
   async function tryTikwm(rawUrl, mode) {
     setStatus("Trying tikwm.com…", "info");
     var api = TIKWM_ENDPOINT + "?url=" + encodeURIComponent(rawUrl) + "&hd=1";
@@ -2014,7 +2135,6 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
-  /* ============================== FXTWITTER ============================== */
   async function tryFxTwitter(rawUrl, mode) {
     var id = extractTweetId(rawUrl);
     if (!id) throw new Error("invalid tweet URL");
@@ -2087,7 +2207,6 @@ input[type="range"]::-moz-range-thumb{
     throw lastErr || new Error("fxtwitter failed");
   }
 
-  /* ============================== INSTAGRAM ============================== */
   var INSTAGRAM_MOBILE_UA = "Instagram 275.0.0.27.98 Android (33/13; 280dpi; 720x1423; Xiaomi; Redmi 7; onclite; qcom; en_US; 458229237)";
   var INSTAGRAM_WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36";
   var INSTAGRAM_APP_ID = "936619743392459";
@@ -2560,7 +2679,6 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
-  /* ============================== PINTEREST ============================== */
   async function scrapePinterest(rawUrl, mode) {
     var id = extractPinterestId(rawUrl);
     if (!id) throw new Error("invalid Pinterest URL");
@@ -2617,7 +2735,6 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("Pinterest scrape failed on all proxies");
   }
 
-  /* ============================== FACEBOOK ============================== */
   async function scrapeFacebook(rawUrl, mode) {
     var fbUrl = String(rawUrl).replace("web.facebook.com", "www.facebook.com").replace("m.facebook.com", "www.facebook.com");
 
@@ -2682,7 +2799,6 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("Facebook scrape failed");
   }
 
-  /* ============================== BLUESKY ============================== */
   async function tryBluesky(rawUrl, mode) {
     var parts = extractBlueskyPost(rawUrl);
     if (!parts) throw new Error("invalid Bluesky URL");
@@ -2761,7 +2877,6 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("no downloadable Bluesky content");
   }
 
-  /* ============================== REDDIT ============================== */
   async function tryReddit(rawUrl, mode) {
     var id = extractRedditId(rawUrl);
     if (!id) throw new Error("invalid Reddit URL");
@@ -2829,7 +2944,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== SOUNDCLOUD ============================== */
   var _scClientId = null;
   async function getSoundcloudClientId() {
     if (_scClientId) return _scClientId;
@@ -2926,7 +3040,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== TWITCH ============================== */
   async function tryTwitch(rawUrl, mode) {
     var clipId = extractTwitchClip(rawUrl);
     if (!clipId) throw new Error("invalid Twitch clip URL");
@@ -2996,7 +3109,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== VIMEO ============================== */
   async function tryVimeo(rawUrl, mode) {
     var id = extractVimeoId(rawUrl);
     if (!id) throw new Error("invalid Vimeo URL");
@@ -3054,7 +3166,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== STREAMABLE ============================== */
   async function tryStreamable(rawUrl, mode) {
     var id = extractStreamableId(rawUrl);
     if (!id) throw new Error("invalid Streamable URL");
@@ -3093,7 +3204,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== DAILYMOTION ============================== */
   var _dmToken = null;
   var _dmTokenExpiry = 0;
   async function getDailymotionToken() {
@@ -3158,7 +3268,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== SNAPCHAT ============================== */
   async function trySnapchat(rawUrl, mode) {
     var parts = extractSnapchatPart(rawUrl);
     if (!parts) throw new Error("invalid Snapchat URL");
@@ -3227,7 +3336,6 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("could not parse Snapchat page");
   }
 
-  /* ============================== LOOM ============================== */
   async function tryLoom(rawUrl, mode) {
     var id = extractLoomId(rawUrl);
     if (!id) throw new Error("invalid Loom URL");
@@ -3262,7 +3370,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== TUMBLR ============================== */
   async function tryTumblr(rawUrl, mode) {
     var parts = extractTumblr(rawUrl);
     if (!parts || !parts.user) throw new Error("invalid Tumblr URL");
@@ -3332,7 +3439,6 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("unsupported Tumblr post");
   }
 
-  /* ============================== BILIBILI ============================== */
   async function tryBilibili(rawUrl, mode) {
     var parts = extractBilibili(rawUrl);
     if (!parts) throw new Error("invalid Bilibili URL");
@@ -3402,7 +3508,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== VK ============================== */
   async function tryVk(rawUrl, mode) {
     var parts = extractVk(rawUrl);
     if (!parts) throw new Error("invalid VK URL");
@@ -3453,7 +3558,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== OK.RU ============================== */
   async function tryOk(rawUrl, mode) {
     var parts = extractOk(rawUrl);
     if (!parts) throw new Error("invalid OK.ru URL");
@@ -3491,7 +3595,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== NEWGROUNDS ============================== */
   async function tryNewgrounds(rawUrl, mode) {
     var parts = extractNewgrounds(rawUrl);
     if (!parts) throw new Error("invalid Newgrounds URL");
@@ -3552,7 +3655,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== RUTUBE ============================== */
   async function tryRutube(rawUrl, mode) {
     var parts = extractRutube(rawUrl);
     if (!parts) throw new Error("invalid Rutube URL");
@@ -3589,7 +3691,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  /* ============================== ORCHESTRATOR ============================== */
   function requestDownload(rawUrl) {
     var platform = detectPlatform(rawUrl);
     var mode = state.mode;
@@ -3915,7 +4016,6 @@ input[type="range"]::-moz-range-thumb{
     return Promise.reject(new Error("Unsupported URL. Supported: YouTube, TikTok, Twitter/X, Instagram, Facebook, Pinterest, Reddit, Vimeo, SoundCloud, Twitch, Bluesky, Dailymotion, Streamable, Snapchat, Loom, Tumblr, Bilibili, VK, OK.ru, Newgrounds, Rutube."));
   }
 
-  /* ============================== SAVING ============================== */
   function saveBlob(blob, filename) {
     var objectUrl = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -4011,7 +4111,6 @@ input[type="range"]::-moz-range-thumb{
     return result.res.blob();
   }
 
-  /* ============================== FFMPEG ============================== */
   var ffmpegInstance = null;
   var ffmpegLoadingPromise = null;
   var ffmpegWorkerBlobURL = null;
@@ -4492,7 +4591,6 @@ input[type="range"]::-moz-range-thumb{
     setStatus("");
   }
 
-  /* ============================== THEME ============================== */
   const THEMES = [
     'corporate', 'cupcake', 'bumblebee', 'emerald', 'synthwave',
     'retro', 'cyberpunk', 'valentine', 'halloween', 'garden',
@@ -4825,7 +4923,6 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
-  /* ============================== WAKE LOCK ============================== */
   var wakeLockSentinel = null;
   async function acquireWakeLock() {
     if (!("wakeLock" in navigator)) return;
@@ -4844,7 +4941,6 @@ input[type="range"]::-moz-range-thumb{
     if (document.visibilityState === "visible" && Editor.busy) acquireWakeLock();
   });
 
-  /* ============================== EDITOR ============================== */
   var Editor = {
     files: [], op: null, busy: false, results: [],
 
