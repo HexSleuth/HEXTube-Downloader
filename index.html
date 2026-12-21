@@ -11,85 +11,25 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="HexTube" />
 <meta name="description" content="HexTube — Universal downloader + client-side video editor. Zero uploads." />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-
-<!-- Standard PWA -->
-<link rel="manifest" href="./manifest.json">
-
+<meta name="theme-color" content="#0f172a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="HEXTube" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
 <!-- iOS / iPadOS -->
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="HexTube">
-
 <!-- Android / Legacy Chrome -->
 <meta name="mobile-web-app-capable" content="yes">
-  
 <title>HexTube — Downloader &amp; Editor</title>
-  <script>
-(() => {
-  const installBtn = document.getElementById('installBtn'); // change ID if needed
-  let deferredPrompt = null;
-
-  const isStandalone = () =>
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
-
-  if (isStandalone() && installBtn) {
-    installBtn.style.display = 'none';
-    return;
-  }
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    if (installBtn) installBtn.style.display = '';
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    if (installBtn) installBtn.style.display = 'none';
-  });
-
-  installBtn?.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') installBtn.style.display = 'none';
-      deferredPrompt = null;
-      return;
-    }
-
-    const ua = navigator.userAgent.toLowerCase();
-    const isInApp = /fban|fbav|instagram|whatsapp|telegram|line|micromessenger/.test(ua);
-    const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isMacSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) && /macintosh/.test(ua);
-    const isFirefox = /firefox/.test(ua);
-
-    if (isInApp) {
-      alert('In-app browsers block app installs. Tap the menu (⋮ or Share) and choose "Open in Chrome" or "Open in Safari", then tap Install App.');
-    } else if (isIOS) {
-      alert('To install on iPhone/iPad: tap the Share button (↑), scroll down, and tap "Add to Home Screen".');
-    } else if (isMacSafari) {
-      alert('To install on Mac Safari: click "File" in the top menu bar, then choose "Add to Dock".');
-    } else if (isFirefox) {
-      alert('Firefox desktop does not support one-click PWA install. On Android Firefox, tap the menu (⋮) → "Install".');
-    } else {
-      alert('To install: open your browser menu (⋮) and select "Install app" or "Add to Home screen".');
-    }
-  });
-})();
-</script>
-
 
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M256 48 456 164v184L256 464 56 348V164z'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
-<link rel="manifest" href="/HEXTube-Downloader/manifest.webmanifest" />
-<meta name="theme-color" content="#0f172a" />
-<script src="/HEXTube-Downloader/pwa-install.js" defer></script>
-  <button id="install-pwa" hidden>Install App</button>
+
 <script>
 (function() {
   try {
@@ -5707,6 +5647,37 @@ input[type="range"]::-moz-range-thumb{
 })();
 </script>
 <script>
+  (() => {
+    if (!('serviceWorker' in navigator)) return;
+
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    window.addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+
+        // Check for updates periodically when the tab stays open
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+            }
+          });
+        });
+      } catch (err) {
+        console.warn('SW registration failed:', err);
+      }
+    });
+  })();
+</script>
+<script>
 // Disable right-click
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -6302,14 +6273,5 @@ if (document.addEventListener) {
     });
 }
 </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' })
-        .catch((err) => console.warn('SW register failed:', err));
-    });
-  }
-  </script>
-  
 </body>
 </html>
