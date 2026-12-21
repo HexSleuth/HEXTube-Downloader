@@ -1,93 +1,28 @@
 {
-  "name": "HexTube — Downloader & Editor",
-  "short_name": "HexTube",
-  "description": "Universal downloader + client-side video editor. Zero uploads. YouTube, Instagram, TikTok, Twitter, Facebook, and more.",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "name": "HEXTube Downloader",
+  "short_name": "HEXTube",
+  "id": "/HEXTube-Downloader/",
+  "start_url": "/HEXTube-Downloader/",
+  "scope": "/HEXTube-Downloader/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
-  "orientation": "portrait-primary",
-  "background_color": "#07090d",
-  "theme_color": "#07090d",
-  "categories": ["video", "utilities", "productivity", "multimedia"],
-  "lang": "en",
-  "dir": "ltr",
-  "prefer_related_applications": false,
-  "launch_handler": { "client_mode": "auto" },
-  "edge_side_panel": { "preferred_width": 420 },
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300e5a0'/%3E%3Cstop offset='1' stop-color='%2300b3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='%2307090d'/%3E%3Cpath fill='url(%23g)' d='M96 18 172 62v68L96 174 20 130V62z'/%3E%3Cpath fill='%2307090d' d='M96 42 148 72v48L96 150 44 120V72z'/%3E%3Cpath fill='url(%23g)' d='M84 78h24v24H84z'/%3E%3C/svg%3E",
+      "src": "/HEXTube-Downloader/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300e5a0'/%3E%3Cstop offset='1' stop-color='%2300b3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='%2307090d'/%3E%3Cpath fill='url(%23g)' d='M256 48 456 164v184L256 464 56 348V164z'/%3E%3Cpath fill='%2307090d' d='M256 112 392 192v128L256 400 120 320V192z'/%3E%3Cpath fill='url(%23g)' d='M224 208h64v64h-64z'/%3E%3C/svg%3E",
+      "src": "/HEXTube-Downloader/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M256 80 420 172v168L256 432 92 340V172z'/%3E%3Cpath fill='%2307090d' d='M256 148 356 206v100L256 364 156 306V206z'/%3E%3Cpath fill='%2300b3ff' d='M224 224h64v64h-64z'/%3E%3C/svg%3E",
+      "src": "/HEXTube-Downloader/icons/icon-512-maskable.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Download Video",
-      "short_name": "Video",
-      "description": "Download video from any supported platform",
-      "url": "./?mode=video",
-      "icons": [
-        {
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M48 12 82 32v32L48 84 14 64V32z'/%3E%3Cpath fill='%2307090d' d='M40 36h16v24H40z'/%3E%3C/svg%3E",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "Download Audio (MP3)",
-      "short_name": "Audio",
-      "description": "Extract audio as MP3",
-      "url": "./?mode=audio",
-      "icons": [
-        {
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%2307090d'/%3E%3Cpath fill='%2300b3ff' d='M48 12 82 32v32L48 84 14 64V32z'/%3E%3Cpath fill='%2307090d' d='M38 50a6 6 0 1 0 12 0V36l10-4v18a10 10 0 1 1-20 0V36l10-4v18a10 10 0 1 1-12-10z'/%3E%3C/svg%3E",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "Video Editor",
-      "short_name": "Editor",
-      "description": "Edit videos in your browser with ffmpeg.wasm",
-      "url": "./#editor",
-      "icons": [
-        {
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%2307090d'/%3E%3Cpath fill='%23ffc857' d='M48 12 82 32v32L48 84 14 64V32z'/%3E%3Cpath fill='%2307090d' d='M36 40h24v16H36z'/%3E%3C/svg%3E",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
-      "name": "Post / Carousel",
-      "short_name": "Post",
-      "description": "Download every image and video in a post as a ZIP",
-      "url": "./?mode=post",
-      "icons": [
-        {
-          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%2307090d'/%3E%3Cpath fill='%23ff4d6d' d='M48 12 82 32v32L48 84 14 64V32z'/%3E%3Cpath fill='%2307090d' d='M34 36h10v10H34zm16 0h10v10H50zm-16 14h10v10H34zm16 0h10v10H50z'/%3E%3C/svg%3E",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
     }
   ]
 }
