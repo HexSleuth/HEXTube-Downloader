@@ -12,7 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="HexTube" />
 <meta name="description" content="HexTube — Universal downloader + client-side video editor. Zero uploads." />
 <title>HexTube — Downloader &amp; Editor</title>
+<link rel="manifest" href="/HEXTube-Downloader/manifest.webmanifest" />
+<meta name="theme-color" content="#0f172a" />
 
+<button id="install-pwa" hidden>Install App</button>
+  
+<script src="/HEXTube-Downloader/pwa-install.js" defer></script>
 <!-- Upgraded PWA Manifest (maskable icons, scope, theme colors, display modes, shortcuts) -->
 <link rel="manifest" href='data:application/manifest+json,{
   "id": "./",
