@@ -11,65 +11,79 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="HexTube" />
 <meta name="description" content="HexTube — Universal downloader + client-side video editor. Zero uploads." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+<!-- Standard PWA -->
+<link rel="manifest" href="./manifest.json">
+
+<!-- iOS / iPadOS -->
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HexTube">
+
+<!-- Android / Legacy Chrome -->
+<meta name="mobile-web-app-capable" content="yes">
+  
 <title>HexTube — Downloader &amp; Editor</title>
-<!-- Upgraded PWA Manifest (maskable icons, scope, theme colors, display modes, shortcuts) -->
-<link rel="manifest" href='data:application/manifest+json,{
-  "id": "./",
-  "name": "HexTube — Downloader & Editor",
-  "short_name": "HexTube",
-  "description": "Universal media downloader and zero-upload client-side video editor powered by ffmpeg.wasm.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
-  "orientation": "any",
-  "background_color": "%2307090d",
-  "theme_color": "%2307090d",
-  "lang": "en",
-  "dir": "ltr",
-  "categories": ["multimedia", "utilities", "productivity"],
-  "prefer_related_applications": false,
-  "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2742%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M96 18 172 62v68l-76 44-76-44V62z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M96 34 158 70v52l-62 36-62-36V70z%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M82 72l42 24-42 24z%27/%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 48 456 164v184L256 464 56 348V164z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M256 90 420 185v142L256 422 92 327V185z%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M218 192l112 64-112 64z%27/%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 96 394 176v160L256 416 118 336V176z%27/%3E%3Cpath fill=%27%2307090d%27 d=%27M256 130 364 192v128L256 382 148 320V192z%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M228 212l82 44-82 44z%27/%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
+  <script>
+(() => {
+  const installBtn = document.getElementById('installBtn'); // change ID if needed
+  let deferredPrompt = null;
+
+  const isStandalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (isStandalone() && installBtn) {
+    installBtn.style.display = 'none';
+    return;
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = '';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (installBtn) installBtn.style.display = 'none';
+  });
+
+  installBtn?.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') installBtn.style.display = 'none';
+      deferredPrompt = null;
+      return;
     }
-  ],
-  "shortcuts": [
-    {
-      "name": "Download Video",
-      "short_name": "Video",
-      "description": "Open HexTube in Video download mode",
-      "url": "./?mode=video"
-    },
-    {
-      "name": "Download Audio",
-      "short_name": "Audio",
-      "description": "Open HexTube in Audio download mode",
-      "url": "./?mode=audio"
-    },
-    {
-      "name": "Video Editor",
-      "short_name": "Editor",
-      "description": "Jump straight to the client-side video editor",
-      "url": "./#editorCard"
+
+    const ua = navigator.userAgent.toLowerCase();
+    const isInApp = /fban|fbav|instagram|whatsapp|telegram|line|micromessenger/.test(ua);
+    const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isMacSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) && /macintosh/.test(ua);
+    const isFirefox = /firefox/.test(ua);
+
+    if (isInApp) {
+      alert('In-app browsers block app installs. Tap the menu (⋮ or Share) and choose "Open in Chrome" or "Open in Safari", then tap Install App.');
+    } else if (isIOS) {
+      alert('To install on iPhone/iPad: tap the Share button (↑), scroll down, and tap "Add to Home Screen".');
+    } else if (isMacSafari) {
+      alert('To install on Mac Safari: click "File" in the top menu bar, then choose "Add to Dock".');
+    } else if (isFirefox) {
+      alert('Firefox desktop does not support one-click PWA install. On Android Firefox, tap the menu (⋮) → "Install".');
+    } else {
+      alert('To install: open your browser menu (⋮) and select "Install app" or "Add to Home screen".');
     }
-  ]
-}' />
+  });
+})();
+</script>
+
+
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307090d'/%3E%3Cpath fill='%2300e5a0' d='M256 48 456 164v184L256 464 56 348V164z'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
 <link rel="manifest" href="/HEXTube-Downloader/manifest.webmanifest" />
@@ -6288,5 +6302,14 @@ if (document.addEventListener) {
     });
 }
 </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .catch((err) => console.warn('SW register failed:', err));
+    });
+  }
+  </script>
+  
 </body>
 </html>
