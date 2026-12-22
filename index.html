@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" content="#07090d" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="HexTube" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="description" content="HexTube — Universal downloader + client-side video editor. Zero uploads." />
 <title>HexTube — Downloader &amp; Editor</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"HexTube","short_name":"HexTube","start_url":"./","display":"standalone","background_color":"%2307090d","theme_color":"%2307090d","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 40 470 160v192L256 472 42 352V160z%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}' />
+<link id="manifestLink" rel="manifest" href='data:application/manifest+json,{"name":"HexTube","short_name":"HexTube","start_url":"./","display":"standalone","background_color":"%2307090d","theme_color":"%2307090d","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 fill=%27%2307090d%27/%3E%3Cpath fill=%27%2300e5a0%27 d=%27M256 40 470 160v192L256 472 42 352V160z%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}' />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
 
 <script>
@@ -87,7 +91,7 @@ body{
   background-attachment: fixed;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
   -webkit-tap-highlight-color:transparent; overscroll-behavior-y:none;
-  padding-bottom: calc(24px + var(--safe-bottom));
+  padding-bottom: calc(84px + var(--safe-bottom));
   transition: background-color .25s, color .25s;
 }
 body::before{
@@ -143,6 +147,49 @@ body::before{
 .icon-btn:active{ transform:scale(.94); }
 .icon-btn:hover{ background:var(--surface-3-glass); color:var(--accent); border-color:var(--border-2); }
 .icon-btn.small{ width:32px; height:32px; border-radius:10px; font-size:13px; }
+.icon-btn.install-accent{ border-color:var(--accent); color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+
+/* Fixed PWA Install Notification Banner */
+.install-banner{
+  position:fixed; left:50%; bottom:calc(14px + var(--safe-bottom));
+  transform:translate(-50%, 24px);
+  z-index:150;
+  width:calc(100% - 28px); max-width:640px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 14px;
+  border-radius:16px;
+  border:1px solid var(--accent);
+  background:linear-gradient(180deg, var(--card-overlay-top), var(--card-overlay-bottom)), var(--surface);
+  box-shadow:0 18px 46px rgba(0,0,0,.62), 0 0 0 1px var(--accent-soft);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  opacity:0; pointer-events:none;
+  transition:opacity .26s ease, transform .3s cubic-bezier(.2,.9,.3,1.2);
+}
+.install-banner.show{ opacity:1; pointer-events:auto; transform:translate(-50%, 0); }
+.install-banner-left{ display:flex; align-items:center; gap:11px; min-width:0; }
+.install-banner-icon{
+  width:38px; height:38px; flex:0 0 auto; border-radius:11px;
+  display:grid; place-items:center;
+  background:linear-gradient(150deg, var(--accent), var(--accent-2));
+  color:var(--on-accent); font-size:16px;
+}
+.install-banner-copy{ min-width:0; }
+.install-banner-copy strong{ display:block; font-size:13.5px; font-weight:800; color:var(--text); line-height:1.2; }
+.install-banner-copy span{ display:block; font-size:12px; color:var(--text-dim); margin-top:2px; }
+.install-banner-actions{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.install-banner-btn{
+  padding:9px 14px; border:0; border-radius:10px;
+  background:linear-gradient(150deg, var(--accent), var(--accent-2));
+  color:var(--on-accent); font-family:inherit; font-size:12.5px; font-weight:800;
+  cursor:pointer; white-space:nowrap;
+}
+.install-banner-close{
+  width:32px; height:32px; border-radius:9px; border:1px solid var(--border-2);
+  background:var(--surface-2-glass); color:var(--text-dim); cursor:pointer;
+  display:grid; place-items:center; font-size:13px;
+}
+.install-banner-close:hover{ color:var(--text); }
 
 .wrap{ position:relative; z-index:1; max-width:680px; margin:0 auto; padding:18px 16px 40px; display:flex; flex-direction:column; gap:16px; }
 .card{
@@ -436,7 +483,7 @@ input[type="range"]::-moz-range-thumb{
 .result-item button:hover{ background:var(--input-addon-bg); }
 
 .toasts{
-  position:fixed; left:50%; bottom: calc(18px + var(--safe-bottom));
+  position:fixed; left:50%; bottom: calc(74px + var(--safe-bottom));
   transform:translateX(-50%); z-index:200;
   width:calc(100% - 32px); max-width:420px;
   display:flex; flex-direction:column; gap:9px; pointer-events:none;
@@ -482,6 +529,9 @@ input[type="range"]::-moz-range-thumb{
       </div>
     </div>
     <div class="header-actions">
+      <button id="installBtnHeader" class="icon-btn install-accent hidden" aria-label="Install HexTube app" title="Install HexTube app">
+        <i class="fa-solid fa-download"></i>
+      </button>
       <button id="modeToggle" class="icon-btn" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
         <i class="fa-solid fa-moon" id="modeIcon"></i>
       </button>
@@ -789,11 +839,29 @@ input[type="range"]::-moz-range-thumb{
 
 <footer class="app-footer">
   <p>
-    <strong>HexTube Downloader</strong>  · Zero uploads · Client-side ffmpeg<br />
+    <strong>HexTube Downloader</strong> · Zero uploads · Client-side ffmpeg<br />
     Only download content you own or have permission to save. Respect creators and the
-    YouTube Terms of Service. <strong>Developed By 𓋹•HexSleuth•𓃠 </strong> 
+    YouTube Terms of Service. <strong>Developed By 𓋹•HexSleuth•𓃠</strong>
   </p>
 </footer>
+
+<div id="installBanner" class="install-banner" role="region" aria-label="Install HexTube app">
+  <div class="install-banner-left">
+    <div class="install-banner-icon" aria-hidden="true">
+      <i class="fa-solid fa-hexagon-nodes"></i>
+    </div>
+    <div class="install-banner-copy">
+      <strong>Install HexTube</strong>
+      <span id="installBannerText">Add to your home screen for faster access &amp; offline shell.</span>
+    </div>
+  </div>
+  <div class="install-banner-actions">
+    <button id="installBannerBtn" class="install-banner-btn" type="button">Install</button>
+    <button id="installBannerClose" class="install-banner-close" type="button" aria-label="Dismiss install notification">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+</div>
 
 <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
 
@@ -875,6 +943,257 @@ input[type="range"]::-moz-range-thumb{
 })();
 </script>
 
+<!-- ============================== PWA SYSTEM ============================== -->
+<script>
+(function pwaSystem() {
+  "use strict";
+
+  var BASE = (function () {
+    try {
+      var href = window.location.href;
+      var q = href.indexOf("?");
+      if (q !== -1) href = href.slice(0, q);
+      var h = href.indexOf("#");
+      if (h !== -1) href = href.slice(0, h);
+      return href.endsWith("/") ? href : href.replace(/[^/]*$/, "");
+    } catch (e) {
+      return "https://hexsleuth.github.io/HEXTube-Downloader/";
+    }
+  })();
+
+  var DISMISS_KEY = "hextube.install.dismissed";
+  var INSTALLED_KEY = "hextube.install.installed";
+  var manifestBlobUrl = null;
+
+  function hexIconDataUrl(size, maskable) {
+    var scale = maskable ? 0.70 : 1;
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size +
+      '" viewBox="0 0 512 512">' +
+      '<rect width="512" height="512" fill="#07090d"/>' +
+      '<g transform="translate(256,256) scale(' + scale + ') translate(-256,-256)">' +
+      '<path d="M256 48 456 164v184L256 464 56 348V164z" fill="#00e5a0"/>' +
+      '<path d="M256 96 416 188v136L256 416 96 324V188z" fill="#07090d"/>' +
+      '<path d="M232 176h48v112h-48z" fill="#00e5a0"/>' +
+      '<path d="M232 312h48v48h-48z" fill="#00e5a0"/>' +
+      '</g></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  var MANIFEST = {
+    id: BASE,
+    name: "HexTube — Downloader & Editor",
+    short_name: "HexTube",
+    description: "Universal downloader + client-side video editor. Zero uploads.",
+    lang: "en",
+    dir: "ltr",
+    start_url: BASE,
+    scope: BASE,
+    display: "standalone",
+    display_override: ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+    orientation: "any",
+    background_color: "#07090d",
+    theme_color: "#07090d",
+    categories: ["utilities", "productivity", "entertainment", "multimedia"],
+    prefer_related_applications: false,
+    icons: [
+      { src: hexIconDataUrl(48,  false), sizes: "48x48",   type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(72,  false), sizes: "72x72",   type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(96,  false), sizes: "96x96",   type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(128, false), sizes: "128x128", type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(192, false), sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(256, false), sizes: "256x256", type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(384, false), sizes: "384x384", type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(512, false), sizes: "512x512", type: "image/svg+xml", purpose: "any" },
+      { src: hexIconDataUrl(192, true),  sizes: "192x192", type: "image/svg+xml", purpose: "maskable" },
+      { src: hexIconDataUrl(512, true),  sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }
+    ],
+    shortcuts: [
+      { name: "Download video", short_name: "Video", description: "Open the downloader in Video mode",
+        url: BASE + "?mode=video",
+        icons: [{ src: hexIconDataUrl(96, false), sizes: "96x96", type: "image/svg+xml" }] },
+      { name: "Download audio", short_name: "Audio", description: "Open the downloader in Audio mode",
+        url: BASE + "?mode=audio",
+        icons: [{ src: hexIconDataUrl(96, false), sizes: "96x96", type: "image/svg+xml" }] },
+      { name: "Video editor", short_name: "Editor", description: "Jump straight to the editor",
+        url: BASE + "?goto=editor",
+        icons: [{ src: hexIconDataUrl(96, false), sizes: "96x96", type: "image/svg+xml" }] }
+    ],
+    share_target: {
+      action: BASE,
+      method: "GET",
+      enctype: "application/x-www-form-urlencoded",
+      params: { title: "title", text: "url", url: "url" }
+    }
+  };
+
+  function installManifest() {
+    try {
+      if (manifestBlobUrl) URL.revokeObjectURL(manifestBlobUrl);
+      var blob = new Blob([JSON.stringify(MANIFEST)], { type: "application/manifest+json" });
+      manifestBlobUrl = URL.createObjectURL(blob);
+      var link = document.getElementById("manifestLink") || document.createElement("link");
+      link.id = "manifestLink";
+      link.rel = "manifest";
+      link.href = manifestBlobUrl;
+      if (!link.parentNode) document.head.appendChild(link);
+      console.log("[HexTube] ✓ manifest injected");
+    } catch (e) {
+      console.warn("[HexTube] manifest injection failed:", e);
+    }
+  }
+
+  function registerSW() {
+    if (!("serviceWorker" in navigator)) return;
+    if (window.location.protocol !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+      return;
+    }
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+        .then(function (reg) { console.log("[HexTube] ✓ SW registered", reg.scope); })
+        .catch(function (err) { console.warn("[HexTube] SW not registered:", err.message); });
+    });
+  }
+
+  var deferredPrompt = null;
+  var banner = null, bannerBtn = null, bannerClose = null, headerBtn = null;
+  var isStandalone = false;
+
+  function detectStandalone() {
+    try {
+      if (window.matchMedia("(display-mode: standalone)").matches) return true;
+      if (window.matchMedia("(display-mode: minimal-ui)").matches) return true;
+      if (window.matchMedia("(display-mode: window-controls-overlay)").matches) return true;
+    } catch (e) {}
+    if (navigator.standalone === true) return true;
+    try {
+      if (localStorage.getItem(INSTALLED_KEY) === "1" && (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true)) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function wasDismissed() {
+    try {
+      var v = localStorage.getItem(DISMISS_KEY);
+      if (!v) return false;
+      var t = parseInt(v, 10);
+      if (isNaN(t)) return false;
+      return (Date.now() - t) < (3 * 24 * 60 * 60 * 1000);
+    } catch (e) { return false; }
+  }
+
+  function markDismissed() { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {} }
+  function markInstalled() { try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (e) {} }
+  function showBanner() {
+    if (!banner || isStandalone || wasDismissed()) return;
+    banner.classList.add("show");
+  }
+  function hideBanner() { if (banner) banner.classList.remove("show"); }
+  function showHeaderInstall() { if (headerBtn) headerBtn.classList.remove("hidden"); }
+  function hideHeaderInstall() { if (headerBtn) headerBtn.classList.add("hidden"); }
+
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return true;
+    if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+    return false;
+  }
+
+  function promptInstall() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      var choice = deferredPrompt.userChoice;
+      if (choice && choice.then) {
+        choice.then(function (res) {
+          if (res && res.outcome === "accepted") {
+            markInstalled(); hideBanner(); hideHeaderInstall();
+          } else {
+            markDismissed(); hideBanner();
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        deferredPrompt = null;
+      }
+      return;
+    }
+    if (isIOS()) {
+      var txt = document.getElementById("installBannerText");
+      if (txt) txt.textContent = "Tap Share → “Add to Home Screen” to install HexTube.";
+      if (banner) banner.classList.add("show");
+      if (bannerBtn) bannerBtn.textContent = "Got it";
+      return;
+    }
+    if (window.__hexToast) {
+      window.__hexToast("Use your browser menu → “Install app” or “Add to Home screen”.", "info", 5000);
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    console.log("[HexTube] ✓ beforeinstallprompt captured");
+    if (!isStandalone) {
+      if (bannerBtn) bannerBtn.textContent = "Install";
+      showHeaderInstall();
+      showBanner();
+    }
+  });
+
+  window.addEventListener("appinstalled", function () {
+    console.log("[HexTube] ✓ appinstalled");
+    markInstalled(); deferredPrompt = null;
+    isStandalone = true;
+    hideBanner(); hideHeaderInstall();
+    if (window.__hexToast) window.__hexToast("HexTube installed!", "ok", 4200);
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    banner = document.getElementById("installBanner");
+    bannerBtn = document.getElementById("installBannerBtn");
+    bannerClose = document.getElementById("installBannerClose");
+    headerBtn = document.getElementById("installBtnHeader");
+    isStandalone = detectStandalone();
+
+    if (isStandalone) {
+      hideHeaderInstall(); hideBanner();
+    } else {
+      if (isIOS()) {
+        showHeaderInstall();
+        var txt = document.getElementById("installBannerText");
+        if (txt) txt.textContent = "Tap Share → “Add to Home Screen” to install HexTube.";
+        if (bannerBtn) bannerBtn.textContent = "Got it";
+        setTimeout(showBanner, 2600);
+      } else {
+        setTimeout(function () {
+          if (!deferredPrompt && !isStandalone && !wasDismissed()) {
+            showHeaderInstall();
+            showBanner();
+          }
+        }, 5000);
+      }
+    }
+
+    if (bannerBtn) bannerBtn.addEventListener("click", function () {
+      if (isIOS() && !deferredPrompt) {
+        markDismissed(); hideBanner();
+        return;
+      }
+      promptInstall();
+    });
+    if (bannerClose) bannerClose.addEventListener("click", function () { markDismissed(); hideBanner(); });
+    if (headerBtn) headerBtn.addEventListener("click", promptInstall);
+  });
+
+  installManifest();
+  registerSW();
+
+  window.__hexInstall = { prompt: promptInstall, isStandalone: detectStandalone, manifest: MANIFEST };
+})();
+</script>
+
 <!-- ============================== MAIN APP ============================== -->
 <script>
 (function () {
@@ -906,8 +1225,6 @@ input[type="range"]::-moz-range-thumb{
   var PIPED_REGISTRY = "https://piped-instances.kavin.rocks/";
   var INVIDIOUS_REGISTRY = "https://api.invidious.io/instances.json?sort_by=health";
 
-  // cobalt.canine.tools is the priority instance (used by many for reliable IG),
-  // followed by other known public instances.
   var PUBLIC_COBALT_INSTANCES = [
     "https://cobalt.canine.tools",
     "https://cobalt-api.kwiatekmiki.com",
@@ -1176,21 +1493,6 @@ input[type="range"]::-moz-range-thumb{
     return m2 ? m2[1] : null;
   }
 
-  /*
-   * Instagram URLs from the share sheet often carry encoded tracking params:
-   *   ?exln=MXZ2YWcxanlleHo5dQ==   (share-link base64-ish token)
-   *   ?igsh=...                    (tracking)
-   *   ?utm_source=...              (analytics)
-   *
-   * Cobalt strips these before resolving (see cleanURL in url.js) because the
-   * underlying extractor works on the base shortcode only. If we forward the
-   * raw URL to Cobalt, some instances fail with "unsupported link".
-   *
-   * This normalizer mirrors cobalt's behaviour so the Cobalt API receives:
-   *   https://www.instagram.com/reel/DdpXX0XMZSo
-   * and returns the direct CDN URL:
-   *   https://scontent-phl2-1.cdninstagram.com/o1/v/t2/f2/m86/....mp4?...
-   */
   function normalizeInstagramUrl(rawUrl) {
     try {
       var u = new URL(String(rawUrl));
@@ -1328,6 +1630,7 @@ input[type="range"]::-moz-range-thumb{
       }, 240);
     }, ms || 3600);
   }
+  window.__hexToast = toast;
 
   function setStatus(message, type) {
     el.status.textContent = message || "";
@@ -1810,9 +2113,6 @@ input[type="range"]::-moz-range-thumb{
 
   /* ============================== COBALT ============================== */
   function buildCobaltPayload(rawUrl, mode) {
-    // Instagram: strip encoded tracking params (?exln=..., ?igsh=..., ?utm_*)
-    // before forwarding to Cobalt. The base shortcode URL is what Cobalt needs
-    // in order to return the direct scontent-*.cdninstagram.com/....mp4 CDN URL.
     var finalUrl = rawUrl;
     if (detectPlatform(rawUrl) === "instagram") {
       finalUrl = normalizeInstagramUrl(rawUrl);
@@ -1896,11 +2196,6 @@ input[type="range"]::-moz-range-thumb{
   function _looksLikeAudioUrl(url, fname) {
     var s = (String(url || "") + " " + String(fname || "")).toLowerCase();
     return /\.(mp3|m4a|aac|wav|ogg|opus|flac)(\?|#|$|\s)/.test(s);
-  }
-  function _looksLikeImageUrl(url, fname) {
-    var s = (String(url || "") + " " + String(fname || "")).toLowerCase();
-    return /\.(jpg|jpeg|png|webp|gif|heic|heif)(\?|#|$|\s)/.test(s) ||
-      /scontent|cdninstagram|fbcdn/.test(s);
   }
 
   function parseCobaltResult(json) {
@@ -2101,10 +2396,7 @@ input[type="range"]::-moz-range-thumb{
     throw lastErr || new Error("fxtwitter failed");
   }
 
-  /* ============================== INSTAGRAM (upgraded from cobalt) ============================== */
-  // Ported from https://github.com/imputnet/cobalt/blob/main/api/src/processing/services/instagram.js
-  // Adapted for browser (CORS proxies, no cookie jar) — multi-strategy extraction.
-
+  /* ============================== INSTAGRAM ============================== */
   var INSTAGRAM_MOBILE_UA = "Instagram 275.0.0.27.98 Android (33/13; 280dpi; 720x1423; Xiaomi; Redmi 7; onclite; qcom; en_US; 458229237)";
   var INSTAGRAM_WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36";
   var INSTAGRAM_APP_ID = "936619743392459";
@@ -2121,12 +2413,10 @@ input[type="range"]::-moz-range-thumb{
       .replace(/\\\\/g, "\\");
   }
 
-  // Fetch with IG headers, falls back to CORS proxies.
   async function fetchInstagramEndpoint(url, headers, isJson, ms) {
     var timeout = ms || 15000;
     var attempts = [];
 
-    // 1) Direct with headers (works when CORS allows or when proxies forward headers)
     attempts.push(async function () {
       var ctrl = new AbortController();
       var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeout);
@@ -2137,7 +2427,6 @@ input[type="range"]::-moz-range-thumb{
       } finally { clearTimeout(timer); }
     });
 
-    // 2) Each CORS proxy (custom headers usually dropped, but many IG endpoints still work)
     for (var i = 0; i < CORS_PROXIES.length; i++) {
       (function (proxyFn) {
         attempts.push(async function () {
@@ -2160,7 +2449,6 @@ input[type="range"]::-moz-range-thumb{
     throw lastErr || new Error("all fetch methods failed");
   }
 
-  // cobalt: getMediaId — resolve shortcode → numeric media_id via oembed.
   async function getInstagramMediaId(shortcode) {
     var oembedUrl = "https://i.instagram.com/api/v1/oembed/?url=" +
       encodeURIComponent("https://www.instagram.com/p/" + shortcode + "/");
@@ -2177,7 +2465,6 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
-  // cobalt: requestMobileApi — get full post via i.instagram.com/api/v1/media/{id}/info/
   async function requestInstagramMobileApi(mediaId) {
     var url = "https://i.instagram.com/api/v1/media/" + mediaId + "/info/";
     try {
@@ -2194,7 +2481,6 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
-  // cobalt: requestHTML — get /p/{shortcode}/embed/captioned/ and parse contextJSON.
   async function requestInstagramHTML(shortcode) {
     var url = "https://www.instagram.com/p/" + shortcode + "/embed/captioned/";
     try {
@@ -2206,7 +2492,6 @@ input[type="range"]::-moz-range-thumb{
 
       if (!html || html.length < 200) return null;
 
-      // Try to extract init/contextJSON (same trick cobalt uses)
       var match = html.match(/"init",\[\],\[(.*?)\]\],/);
       if (match && match[1]) {
         try {
@@ -2214,10 +2499,9 @@ input[type="range"]::-moz-range-thumb{
           if (data && data.contextJSON) {
             return { contextData: JSON.parse(data.contextJSON) };
           }
-        } catch (e) { /* fallthrough to raw html */ }
+        } catch (e) {}
       }
 
-      // Return raw HTML so existing extractInstagramMedia can parse it
       return { rawHtml: html };
     } catch (e) {
       console.warn("[IG] HTML embed failed:", e.message);
@@ -2225,7 +2509,6 @@ input[type="range"]::-moz-range-thumb{
     }
   }
 
-  // cobalt: extractNewPost — mobile API shape (carousel_media / video_versions / image_versions2)
   function extractInstagramNewPost(data, shortcode) {
     if (!data) return null;
 
@@ -2269,7 +2552,6 @@ input[type="range"]::-moz-range-thumb{
     return null;
   }
 
-  // cobalt: extractOldPost — graphql/web shape (shortcode_media / edge_sidecar_to_children)
   function extractInstagramOldPost(data, shortcode) {
     if (!data) return null;
 
@@ -2300,7 +2582,6 @@ input[type="range"]::-moz-range-thumb{
     return null;
   }
 
-  // Format any extracted IG data for current download mode.
   function formatInstagramData(extracted, shortcode, mode) {
     if (!extracted) return null;
     var title = "instagram_" + shortcode;
@@ -2313,7 +2594,6 @@ input[type="range"]::-moz-range-thumb{
         return { multi: all, title: title, id: shortcode, platform: "instagram" };
       }
 
-      // prefer video for video mode, first item otherwise
       var videoItem = null;
       for (var i = 0; i < extracted.items.length; i++) {
         if (extracted.items[i].type === "video") { videoItem = extracted.items[i]; break; }
@@ -2359,7 +2639,6 @@ input[type="range"]::-moz-range-thumb{
     return null;
   }
 
-  // Existing HTML-scrape extractor (kept for fallback compat).
   function extractInstagramMedia(html, shortcode, mode) {
     if (!html || html.length < 200) return null;
 
@@ -2469,7 +2748,6 @@ input[type="range"]::-moz-range-thumb{
     };
   }
 
-  // Existing scrape: multiple candidate URLs × multiple CORS proxies.
   async function scrapeInstagramEmbed(rawUrl, mode) {
     var shortcode = extractInstagramShortcode(rawUrl);
     if (!shortcode) throw new Error("invalid Instagram URL");
@@ -2532,14 +2810,12 @@ input[type="range"]::-moz-range-thumb{
     throw new Error("Instagram scrape failed on all URLs and proxies" + (lastErr ? " — " + lastErr.message : ""));
   }
 
-  // Main cobalt-style orchestrator for Instagram.
   async function tryInstagramCobaltStyle(rawUrl, mode) {
     var shortcode = extractInstagramShortcode(rawUrl);
     if (!shortcode) throw new Error("invalid Instagram URL");
 
     var lastErr = null;
 
-    // 1) Mobile API (cobalt's primary path)
     try {
       setStatus("Instagram: mobile API…", "info");
       var mediaId = await getInstagramMediaId(shortcode);
@@ -2559,7 +2835,6 @@ input[type="range"]::-moz-range-thumb{
       console.warn("[IG] mobile API path failed:", e.message);
     }
 
-    // 2) HTML embed captioned
     try {
       setStatus("Instagram: embed captioned…", "info");
       var htmlData = await requestInstagramHTML(shortcode);
@@ -2585,7 +2860,6 @@ input[type="range"]::-moz-range-thumb{
       console.warn("[IG] embed path failed:", e.message);
     }
 
-    // 3) Existing multi-URL scrape
     setStatus("Instagram: scraping fallback…", "info");
     try {
       return await scrapeInstagramEmbed(rawUrl, mode);
@@ -2974,19 +3248,13 @@ input[type="range"]::-moz-range-thumb{
       query: 'query { clip(slug: "' + clipId + '") { broadcaster { login } createdAt durationSeconds id title videoQualities { quality sourceURL } } }'
     };
 
-    var metadata = null;
-    try { metadata = await fetchJSON(gqlUrl, 12000, headers); }
-    catch (e) {}
-    if (!metadata) {
-      try {
-        var res = await fetch(gqlUrl, {
-          method: "POST",
-          headers: headers,
-          body: JSON.stringify(metadataQuery)
-        });
-        metadata = await res.json();
-      } catch (e) {}
-    }
+    var res1 = await fetch(gqlUrl, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(metadataQuery)
+    });
+    if (!res1.ok) throw new Error("Twitch metadata HTTP " + res1.status);
+    var metadata = await res1.json();
     if (!metadata || !metadata.data || !metadata.data.clip) throw new Error("Twitch metadata failed");
 
     var clip = metadata.data.clip;
@@ -3010,6 +3278,7 @@ input[type="range"]::-moz-range-thumb{
       headers: headers,
       body: JSON.stringify(tokenQuery)
     });
+    if (!res2.ok) throw new Error("Twitch token HTTP " + res2.status);
     var tokenData = await res2.json();
     if (!tokenData || !tokenData[0] || !tokenData[0].data || !tokenData[0].data.clip) throw new Error("Twitch token failed");
 
@@ -3704,17 +3973,12 @@ input[type="range"]::-moz-range-thumb{
     }
 
     if (platform === "instagram") {
-      // The base shortcode URL is what Cobalt's Instagram extractor needs.
-      // Stripping the encoded tracking params (?exln=MXZ2YWcxanlleHo5dQ==, ?igsh=...)
-      // before forwarding avoids "unsupported link" errors and lets Cobalt
-      // return the direct CDN URL (scontent-*.cdninstagram.com/...mp4).
       var igUrl = normalizeInstagramUrl(rawUrl);
       console.log("[IG] normalized URL:", igUrl);
 
       return (async function () {
         var lastErr = null;
 
-        // 1) User's Cobalt endpoint (most reliable)
         if (getCobaltEndpoint()) {
           try {
             setStatus("Instagram: your Cobalt…", "info");
@@ -3727,7 +3991,6 @@ input[type="range"]::-moz-range-thumb{
           }
         }
 
-        // 2) cobalt.canine.tools first via public pool (explicitly prioritised inside PUBLIC_COBALT_INSTANCES)
         try {
           setStatus("Instagram: cobalt.canine.tools…", "info");
           var rC = await callCobaltEndpoint("https://cobalt.canine.tools", igUrl, mode, "");
@@ -3738,7 +4001,6 @@ input[type="range"]::-moz-range-thumb{
           console.warn("[IG] cobalt.canine.tools failed:", e.message);
         }
 
-        // 3) Rest of the public Cobalt pool
         try {
           setStatus("Instagram: public Cobalt pool…", "info");
           var instances = PUBLIC_COBALT_INSTANCES.filter(function (x) { return x !== "https://cobalt.canine.tools"; });
@@ -3758,7 +4020,6 @@ input[type="range"]::-moz-range-thumb{
           console.warn("[IG] public Cobalt pool failed:", e.message);
         }
 
-        // 4) Cobalt-style native extraction (mobile API + embed captioned)
         try {
           var r2 = await tryInstagramCobaltStyle(igUrl, mode);
           console.log("[IG] ✓ via cobalt-style native");
@@ -3768,7 +4029,6 @@ input[type="range"]::-moz-range-thumb{
           console.warn("[IG] cobalt-style native failed:", e.message);
         }
 
-        // 5) Last-resort multi-proxy scrape
         try {
           setStatus("Instagram: scrape fallback…", "info");
           var r4 = await scrapeInstagramEmbed(igUrl, mode);
@@ -4361,7 +4621,7 @@ input[type="range"]::-moz-range-thumb{
           } else {
             setStatus("Downloading " + label + "… " + Math.round(p) + "%", "info");
           }
-        }).catch(function (err) { 
+        }).catch(function (err) {
           toast("Failed: " + err.message, "error", 5000);
           setStatus("Download failed: " + err.message, "error");
         });
@@ -4536,55 +4796,88 @@ input[type="range"]::-moz-range-thumb{
     setStatus("");
   }
 
-  /* ============================== THEME ============================== */
-  const THEMES = [
-    'corporate', 'cupcake', 'bumblebee', 'emerald', 'synthwave',
-    'retro', 'cyberpunk', 'valentine', 'halloween', 'garden',
-    'forest', 'aqua', 'lofi', 'pastel', 'fantasy',
-    'wireframe', 'black', 'luxury', 'dracula', 'cmyk',
-    'autumn', 'business', 'acid', 'lemonade', 'night',
-    'coffee', 'winter', 'dim', 'nord', 'sunset',
-    'caramellatte', 'abyss', 'silk'
-  ];
-
-  let currentTheme = 'corporate';
-  let customColors = {};
-
-  const THEME_SWATCHES = {
-    corporate: ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'],
-    cupcake: ['#65c3c8', '#ef9fbc', '#eeaf3a', '#291334'],
-    bumblebee: ['#e0a82e', '#f9d72f', '#181830', '#181830'],
-    emerald: ['#66cc8a', '#377cfb', '#ea5234', '#333c4d'],
-    synthwave: ['#e779c1', '#58c7f3', '#f3cc30', '#20134e'],
-    retro: ['#ef9995', '#a4cbb4', '#ebdc99', '#7d7259'],
-    cyberpunk: ['#ff7598', '#75d1f0', '#c07eec', '#423f00'],
-    valentine: ['#e96d7b', '#a991f7', '#88dbdd', '#af4670'],
-    halloween: ['#f28c18', '#6d3a9c', '#51a800', '#1b1d1d'],
-    garden: ['#5c7f67', '#ecf4e7', '#fae5e5', '#5d5656'],
-    forest: ['#1eb854', '#1fd65f', '#d99330', '#110e0e'],
-    aqua: ['#09ecf3', '#966fb3', '#ffe999', '#3b8ea5'],
-    lofi: ['#808080', '#4d4d4d', '#1a1a1a', '#000000'],
-    pastel: ['#d1c1d7', '#f6cbd1', '#b4e9d6', '#70acc7'],
-    fantasy: ['#6e0b75', '#007ebd', '#f8860d', '#1f2937'],
-    wireframe: ['#b8b8b8', '#b8b8b8', '#b8b8b8', '#ebebeb'],
-    black: ['#333333', '#333333', '#333333', '#141414'],
-    luxury: ['#ffffff', '#152747', '#513448', '#331800'],
-    dracula: ['#ff79c6', '#bd93f9', '#ffb86c', '#414558'],
-    cmyk: ['#45aeee', '#e8488a', '#fff232', '#1a1a1a'],
-    autumn: ['#8c0327', '#d85251', '#d59b6a', '#826a5c'],
-    business: ['#1c4e80', '#7c909a', '#ea6947', '#23282e'],
-    acid: ['#ff00ff', '#ff7f00', '#c4ff00', '#150f82'],
-    lemonade: ['#519903', '#e9e92e', '#f7f9ca', '#191a3f'],
-    night: ['#38bdf8', '#818cf8', '#f472b6', '#1e293b'],
-    coffee: ['#db924b', '#263e3f', '#10576d', '#120c12'],
-    winter: ['#047aff', '#463aa2', '#c148ac', '#021431'],
-    dim: ['#9ca3af', '#6b7280', '#4b5563', '#374151'],
-    nord: ['#5e81ac', '#81a1c1', '#88c0d0', '#4c566a'],
-    sunset: ['#ff865b', '#fd6f9c', '#b387fa', '#1b1626'],
-    caramellatte: ['#d18f50', '#8e6844', '#b25828', '#3b2c23'],
-    abyss: ['#0077b6', '#00b4d8', '#90e0ef', '#03045e'],
-    silk: ['#ffc2d4', '#ffb5a7', '#fcd5ce', '#e8e8e4']
+  /* =====================================================================
+     THEMES (72 themes + custom palette)
+     ===================================================================== */
+  var THEME_SWATCHES = {
+    hex:           ['#38e0b0', '#2bbf96', '#7c6cff', '#141b2a'],
+    corporate:     ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'],
+    cupcake:       ['#65c3c8', '#ef9fbc', '#eeaf3a', '#291334'],
+    bumblebee:     ['#e0a82e', '#f9d72f', '#181830', '#181830'],
+    emerald:       ['#66cc8a', '#377cfb', '#ea5234', '#333c4d'],
+    synthwave:     ['#e779c1', '#58c7f3', '#f3cc30', '#20134e'],
+    retro:         ['#ef9995', '#a4cbb4', '#ebdc99', '#7d7259'],
+    cyberpunk:     ['#ff7598', '#75d1f0', '#c07eec', '#423f00'],
+    valentine:     ['#e96d7b', '#a991f7', '#88dbdd', '#af4670'],
+    halloween:     ['#f28c18', '#6d3a9c', '#51a800', '#1b1d1d'],
+    garden:        ['#5c7f67', '#ecf4e7', '#fae5e5', '#5d5656'],
+    forest:        ['#1eb854', '#1fd65f', '#d99330', '#110e0e'],
+    aqua:          ['#09ecf3', '#966fb3', '#ffe999', '#3b8ea5'],
+    lofi:          ['#808080', '#4d4d4d', '#1a1a1a', '#000000'],
+    pastel:        ['#d1c1d7', '#f6cbd1', '#b4e9d6', '#70acc7'],
+    fantasy:       ['#6e0b75', '#007ebd', '#f8860d', '#1f2937'],
+    wireframe:     ['#b8b8b8', '#b8b8b8', '#b8b8b8', '#ebebeb'],
+    black:         ['#333333', '#333333', '#333333', '#141414'],
+    luxury:        ['#ffffff', '#152747', '#513448', '#331800'],
+    dracula:       ['#ff79c6', '#bd93f9', '#ffb86c', '#414558'],
+    cmyk:          ['#45aeee', '#e8488a', '#fff232', '#1a1a1a'],
+    autumn:        ['#8c0327', '#d85251', '#d59b6a', '#826a5c'],
+    business:      ['#1c4e80', '#7c909a', '#ea6947', '#23282e'],
+    acid:          ['#ff00ff', '#ff7f00', '#c4ff00', '#150f82'],
+    lemonade:      ['#519903', '#e9e92e', '#f7f9ca', '#191a3f'],
+    night:         ['#38bdf8', '#818cf8', '#f472b6', '#1e293b'],
+    coffee:        ['#db924b', '#263e3f', '#10576d', '#120c12'],
+    winter:        ['#047aff', '#463aa2', '#c148ac', '#021431'],
+    dim:           ['#9ca3af', '#6b7280', '#4b5563', '#374151'],
+    nord:          ['#5e81ac', '#81a1c1', '#88c0d0', '#4c566a'],
+    sunset:        ['#ff865b', '#fd6f9c', '#b387fa', '#1b1626'],
+    caramellatte:  ['#d18f50', '#8e6844', '#b25828', '#3b2c23'],
+    abyss:         ['#0077b6', '#00b4d8', '#90e0ef', '#03045e'],
+    silk:          ['#ffc2d4', '#ffb5a7', '#fcd5ce', '#e8e8e4'],
+    midnight:      ['#6366f1', '#22d3ee', '#f59e0b', '#0b1020'],
+    ocean:         ['#0ea5e9', '#14b8a6', '#f97316', '#082f49'],
+    lavender:      ['#a78bfa', '#f0abfc', '#fbcfe8', '#221c35'],
+    mint:          ['#34d399', '#22d3ee', '#a3e635', '#0f2e26'],
+    rose:          ['#fb7185', '#f472b6', '#fda4af', '#2a0d18'],
+    sand:          ['#d4a373', '#ccd5ae', '#faedcd', '#3f3a33'],
+    berry:         ['#be185d', '#7c3aed', '#f59e0b', '#1a0b14'],
+    neon:          ['#00ffc8', '#ff00a0', '#f9f871', '#0a0a12'],
+    vintage:       ['#b5838d', '#6d6875', '#e5989b', '#2f2a2e'],
+    graphite:      ['#6b7280', '#9ca3af', '#f59e0b', '#111318'],
+    sakura:        ['#f472b6', '#c084fc', '#fda4af', '#2b1b26'],
+    deepsea:       ['#1e40af', '#0891b2', '#22d3ee', '#04121f'],
+    mocha:         ['#a16207', '#78350f', '#d97706', '#1c1412'],
+    citrus:        ['#84cc16', '#facc15', '#fb923c', '#1a1d0e'],
+    arctic:        ['#38bdf8', '#a5b4fc', '#e0f2fe', '#0f172a'],
+    ember:         ['#ef4444', '#f97316', '#facc15', '#1a0f0a'],
+    jade:          ['#10b981', '#059669', '#a7f3d0', '#08201a'],
+    plum:          ['#9333ea', '#db2777', '#f0abfc', '#1c0f24'],
+    sky:           ['#0ea5e9', '#7dd3fc', '#e0f2fe', '#0c1b2a'],
+    terracotta:    ['#c2410c', '#ea580c', '#fbbf24', '#2a1a12'],
+    galaxy:        ['#8b5cf6', '#ec4899', '#22d3ee', '#0a0518'],
+    monochrome:    ['#ffffff', '#a3a3a3', '#525252', '#0a0a0a'],
+    sunrise:       ['#fb923c', '#fbbf24', '#fda4af', '#2b1a12'],
+    evergreen:     ['#22c55e', '#84cc16', '#facc15', '#07130c'],
+    cotton:        ['#f9a8d4', '#c4b5fd', '#a7f3d0', '#fdf2f8'],
+    cloud:         ['#60a5fa', '#a78bfa', '#f472b6', '#f8fafc'],
+    paper:         ['#2563eb', '#64748b', '#0d9488', '#f5f5f4'],
+    obsidian:      ['#f59e0b', '#f43f5e', '#38bdf8', '#0c0c11'],
+    cactus:        ['#7cb518', '#f2c14e', '#f78154', '#1e2a1a'],
+    coral:         ['#ff6b6b', '#4ecdc4', '#ffe66d', '#1a1420'],
+    royal:         ['#7c3aed', '#2563eb', '#f59e0b', '#0f0a24'],
+    blush:         ['#f4acb7', '#9d8189', '#ffcad4', '#2b2024'],
+    twilight:      ['#8b5cf6', '#06b6d4', '#fb7185', '#141026'],
+    bamboo:        ['#4d7c0f', '#a3e635', '#fbbf24', '#0f1a0a'],
+    frost:         ['#93c5fd', '#c7d2fe', '#bae6fd', '#0b1220'],
+    magma:         ['#dc2626', '#f97316', '#fde047', '#150a08'],
+    opal:          ['#a5f3fc', '#ddd6fe', '#fbcfe8', '#151a24'],
+    toffee:        ['#b45309', '#92400e', '#fcd34d', '#1a1210']
   };
+
+  var THEMES = Object.keys(THEME_SWATCHES);
+
+  var currentTheme = 'corporate';
+  var customColors = {};
 
   function hexToRgb(hex) {
     var h = String(hex || '').replace('#', '').trim();
@@ -4673,12 +4966,12 @@ input[type="range"]::-moz-range-thumb{
   function applySystemTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute('data-theme', theme);
-    document.querySelectorAll('.theme-card').forEach(card => {
+    document.querySelectorAll('.theme-card').forEach(function (card) {
       card.classList.toggle('active', card.dataset.theme === theme);
     });
     try { localStorage.setItem('neon-theme', theme); } catch (_) {}
 
-    const c = THEME_SWATCHES[theme] || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
+    var c = THEME_SWATCHES[theme] || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
     el.customPrimary.value = c[0] || '#4b6bfb';
     el.customSecondary.value = c[1] || '#7b92b2';
     el.customAccent.value = c[2] || '#67cba0';
@@ -4689,29 +4982,29 @@ input[type="range"]::-moz-range-thumb{
     el.customBaseContent.value = '#181a2a';
     customColors = {};
 
-    const root = document.documentElement;
+    var root = document.documentElement;
     ['primary', 'secondary', 'accent', 'neutral', 'base-100', 'base-200', 'base-300', 'base-content']
-      .forEach(p => root.style.removeProperty(`--${p}`));
+      .forEach(function (p) { root.style.removeProperty('--' + p); });
     try { localStorage.removeItem('neon-custom-colors'); } catch (_) {}
   }
 
   function applyCustomColors(colors) {
     customColors = colors;
-    const root = document.documentElement;
-    for (const [key, val] of Object.entries(colors)) {
-      if (val) root.style.setProperty(`--${key}`, val);
-    }
+    var root = document.documentElement;
+    Object.keys(colors).forEach(function (key) {
+      if (colors[key]) root.style.setProperty('--' + key, colors[key]);
+    });
     try { localStorage.setItem('neon-custom-colors', JSON.stringify(colors)); } catch (_) {}
   }
 
   function resetSystemTheme() {
     applySystemTheme('corporate');
     customColors = {};
-    const root = document.documentElement;
+    var root = document.documentElement;
     ['primary', 'secondary', 'accent', 'neutral', 'base-100', 'base-200', 'base-300', 'base-content']
-      .forEach(p => root.style.removeProperty(`--${p}`));
+      .forEach(function (p) { root.style.removeProperty('--' + p); });
     try { localStorage.removeItem('neon-custom-colors'); } catch (_) {}
-    const c = THEME_SWATCHES.corporate;
+    var c = THEME_SWATCHES.corporate;
     el.customPrimary.value = c[0];
     el.customSecondary.value = c[1];
     el.customAccent.value = c[2];
@@ -4725,11 +5018,11 @@ input[type="range"]::-moz-range-thumb{
   }
 
   function buildThemeGallery() {
-    const container = el.themeGallery;
+    var container = el.themeGallery;
     container.innerHTML = '';
-    THEMES.forEach(theme => {
-      const colors = THEME_SWATCHES[theme] || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
-      const card = document.createElement('div');
+    THEMES.forEach(function (theme) {
+      var colors = THEME_SWATCHES[theme] || ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'];
+      var card = document.createElement('div');
       card.className = 'theme-card' + (theme === currentTheme ? ' active' : '');
       card.dataset.theme = theme;
       card.setAttribute('role', 'option');
@@ -4737,30 +5030,30 @@ input[type="range"]::-moz-range-thumb{
       card.setAttribute('aria-label', 'Theme ' + theme);
       card.title = theme;
 
-      const strip = document.createElement('div');
+      var strip = document.createElement('div');
       strip.className = 'swatch-strip';
-      colors.forEach(c => {
-        const span = document.createElement('span');
+      colors.forEach(function (c) {
+        var span = document.createElement('span');
         span.style.background = c;
         strip.appendChild(span);
       });
       card.appendChild(strip);
 
-      const label = document.createElement('span');
+      var label = document.createElement('span');
       label.className = 'theme-label';
       label.textContent = theme;
-      const check = document.createElement('span');
+      var check = document.createElement('span');
       check.className = 'check';
       check.textContent = ' ✓';
       label.appendChild(check);
       card.appendChild(label);
 
-      card.addEventListener('click', () => {
+      card.addEventListener('click', function () {
         applySystemTheme(theme);
         applyThemeColors(themeToColors(theme));
         updateCurrentThemeLabel();
       });
-      card.addEventListener('keydown', (ev) => {
+      card.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
           applySystemTheme(theme);
@@ -5472,7 +5765,7 @@ input[type="range"]::-moz-range-thumb{
           outName = outputBase + ".mp4";
           var filter = spec.orientation === "vstack" ? "vstack" : "hstack";
           await ffmpeg.exec(["-i", "s1_" + f1.name, "-i", "s2_" + f2.name,
-            "-filter_complex", "[" + filter + "]scale=min(w1\\,w2):-2[out]",
+            "-filter_complex", "[0:v][1:v]" + filter + "=inputs=2[out]",
             "-map", "[out]", "-c:v", "libx264", "-preset", "fast", "-c:a", "aac", outName]);
           try { await ffmpeg.deleteFile("s1_" + f1.name); } catch (e) {}
           try { await ffmpeg.deleteFile("s2_" + f2.name); } catch (e) {}
@@ -5630,6 +5923,12 @@ input[type="range"]::-moz-range-thumb{
       var params = new URLSearchParams(window.location.search);
       var preset = params.get("url") || params.get("v");
       if (preset) { el.urlInput.value = preset; handleUrlChange(); }
+      var qMode = params.get("mode");
+      if (qMode === "video" || qMode === "audio" || qMode === "post") setMode(qMode);
+      if (params.get("goto") === "editor") {
+        var ed = document.querySelector(".editor-card");
+        if (ed) ed.scrollIntoView({ behavior: "smooth" });
+      }
     } catch (e) {}
 
     setStatus("Ready.", "info");
@@ -5643,7 +5942,6 @@ input[type="range"]::-moz-range-thumb{
   }
 })();
 </script>
-
 <script>
 // Disable right-click
 document.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -5653,12 +5951,13 @@ function ctrlShiftKey(e, keyCode) {
 }
 
 document.onkeydown = (e) => {
+  // Disable F12, Ctrl + Shift + I, Ctrl + Shift + J, Ctrl + U
   if (
     event.keyCode === 123 ||
     ctrlShiftKey(e, 'I') ||
     ctrlShiftKey(e, 'J') ||
     ctrlShiftKey(e, 'C') ||
-    (e.ctrlKey && event.keyCode === 'U'.charCodeAt(0))
+    (e.ctrlKey && e.keyCode === 'U'.charCodeAt(0))
   )
     return false;
 };
@@ -5673,62 +5972,559 @@ document.onkeydown = (e) => {
  }
 </script>
 <script>
+(function (window, document) {
+  'use strict';
+
+  /* Idempotent install — loading the script twice is a no-op. */
+  if (window.XSSGuard && window.HexGuard) return;
+
+  /* ======================================================================
+     PART 1 — ALLOW-LIST XSS SANITIZER
+     ====================================================================== */
+  var XSSGuard = (function () {
+
+    var ALLOWED_TAGS = new Set([
+      'a','abbr','b','bdi','bdo','blockquote','br','caption','cite','code',
+      'col','colgroup','dd','del','details','dfn','div','dl','dt','em',
+      'figcaption','figure','h1','h2','h3','h4','h5','h6','hr','i','img',
+      'ins','kbd','li','mark','ol','p','pre','q','rp','rt','ruby','s','samp',
+      'small','span','strong','sub','summary','sup','table','tbody','td',
+      'tfoot','th','thead','time','tr','u','ul','var','wbr'
+    ]);
+
+    var FORBID_TAGS = new Set([
+      'script','style','iframe','frame','frameset','object','embed','applet',
+      'link','meta','base','form','input','button','textarea','select',
+      'option','optgroup','svg','math','template','noscript','noembed',
+      'noframes','xmp','plaintext','title','head','body','html','marquee',
+      'bgsound','audio','video','source','track','canvas','portal','dialog',
+      'slot','param'
+    ]);
+
+    var ALLOWED_ATTRS = new Set([
+      'abbr','align','alt','cite','class','colspan','datetime','dir','height',
+      'href','hreflang','id','lang','loading','name','open','referrerpolicy',
+      'rel','reversed','role','rowspan','scope','size','span','src','start',
+      'target','title','type','value','width','decoding'
+    ]);
+
+    var URL_ATTRS = new Set([
+      'href','src','cite','action','formaction','poster','background',
+      'longdesc','usemap','xlink:href'
+    ]);
+
+    var SAFE_SCHEMES = /^(?:https?|mailto|tel|ftp):/i;
+    var DATA_IMAGE   = /^data:image\/(?:png|gif|jpe?g|webp|bmp|avif);base64,[a-z0-9+/=]+$/i;
+    var ATTR_NAME    = /^[a-z][a-z0-9-]*$/;
+    var CTRL_CHARS   = /[\u0000-\u0020\u007f-\u00a0\u1680\u2000-\u200f\u2028\u2029\u202f\u205f\u3000\ufeff]/g;
+
+    /* Strip control / zero-width characters used to smuggle "java\nscript:"
+       style schemes past naive filters. */
+    function compact(v) { return String(v).replace(CTRL_CHARS, ''); }
+
+    function isSafeURL(value, allowDataImage) {
+      var v = compact(value);
+      if (!v) return true;
+      if (v.charAt(0) === '#' || v.charAt(0) === '?' || v.charAt(0) === '/') return true;
+      if (v.indexOf('./') === 0 || v.indexOf('../') === 0) return true;
+      if (SAFE_SCHEMES.test(v)) return true;
+      if (allowDataImage && DATA_IMAGE.test(v)) return true;
+      return false;
+    }
+
+    function cleanNode(node, doc) {
+      /* Text is always safe once re-serialised. */
+      if (node.nodeType === 3) return doc.createTextNode(node.nodeValue);
+
+      /* Comments, CDATA, processing instructions — drop. */
+      if (node.nodeType !== 1) return null;
+
+      var tag = node.tagName.toLowerCase();
+      if (FORBID_TAGS.has(tag)) return null;
+
+      var keep = ALLOWED_TAGS.has(tag);
+      var target = keep ? doc.createElement(tag) : doc.createDocumentFragment();
+
+      if (keep) {
+        var attrs = Array.prototype.slice.call(node.attributes);
+        for (var i = 0; i < attrs.length; i++) {
+          var name  = attrs[i].name.toLowerCase();
+          var value = attrs[i].value;
+
+          if (!ATTR_NAME.test(name)) continue;                // weird names
+          if (name.indexOf('on') === 0) continue;             // onerror, onload, …
+          if (name === 'style') continue;                     // css exfil surface
+          if (!ALLOWED_ATTRS.has(name) &&
+              name.indexOf('aria-') !== 0 &&
+              name.indexOf('data-') !== 0) continue;
+
+          if (URL_ATTRS.has(name) &&
+              !isSafeURL(value, tag === 'img' && name === 'src')) continue;
+
+          try { target.setAttribute(name, value); } catch (e) { /* ignore */ }
+        }
+
+        if (tag === 'a' && target.getAttribute('href')) {
+          target.setAttribute('rel', 'noopener noreferrer nofollow');
+          if (!target.getAttribute('target')) target.setAttribute('target', '_blank');
+        }
+        if (tag === 'img') {
+          if (!target.hasAttribute('alt')) target.setAttribute('alt', '');
+          target.setAttribute('loading', 'lazy');
+          target.setAttribute('referrerpolicy', 'no-referrer');
+        }
+      }
+
+      var children = Array.prototype.slice.call(node.childNodes);
+      for (var c = 0; c < children.length; c++) {
+        var cleaned = cleanNode(children[c], doc);
+        if (cleaned) target.appendChild(cleaned);
+      }
+      return target;
+    }
+
+    /**
+     * Sanitize untrusted HTML.
+     * @param {string} dirty
+     * @returns {string} safe HTML
+     */
+    function sanitize(dirty) {
+      if (dirty == null) return '';
+      var doc = new DOMParser().parseFromString(
+        '<!doctype html><html><body>' + String(dirty), 'text/html'
+      );
+      var out = doc.createElement('div');
+      var kids = Array.prototype.slice.call(doc.body.childNodes);
+      for (var i = 0; i < kids.length; i++) {
+        var cleaned = cleanNode(kids[i], doc);
+        if (cleaned) out.appendChild(cleaned);
+      }
+      return out.innerHTML;
+    }
+
+    /**
+     * Sanitize and return a detached element ready to insert.
+     * @param {string} dirty
+     * @returns {HTMLElement}
+     */
+    function sanitizeToElement(dirty) {
+      var holder = document.createElement('div');
+      holder.innerHTML = sanitize(dirty);
+      return holder;
+    }
+
+    return {
+      sanitize: sanitize,
+      sanitizeToElement: sanitizeToElement,
+      ALLOWED_TAGS: ALLOWED_TAGS,
+      FORBID_TAGS: FORBID_TAGS,
+      ALLOWED_ATTRS: ALLOWED_ATTRS
+    };
+  })();
+
+  /* ======================================================================
+     PART 2 — RUNTIME HARDENING
+     ====================================================================== */
+  var HexGuard = (function () {
+
+    var config = {
+      autoStart:        true,        // boot on DOMContentLoaded
+      profile:          'balanced',  // 'balanced' | 'strict'
+      hotkeys:          true,
+      contextMenu:      true,
+      drag:             true,
+      selection:        true,
+      consoleBlackout:  false,       // off — SDR apps log status here
+      devtoolsDetect:   'log',       // 'off' | 'log' | 'punish'
+      sourceNoise:      false,       // off — mutates the live DOM
+      punishWindowMs:   60000,
+      punishStrikes:    3
+    };
+
+    var status = {
+      started: false,
+      hotkeys: false, contextMenu: false, drag: false, selection: false,
+      console: false, devtools: false, sourceNoise: false
+    };
+
+    var timers    = [];
+    var listeners = [];
+    var punishState = { last: 0, strikes: 0 };
+
+    /* --------------------------------------------------------- utilities */
+    function nowStr() {
+      var d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' +
+             String(d.getMinutes()).padStart(2, '0') + ':' +
+             String(d.getSeconds()).padStart(2, '0');
+    }
+
+    function emit(type, detail) {
+      try {
+        document.dispatchEvent(new CustomEvent('hexguard:' + type, { detail: detail }));
+      } catch (e) { /* ignore */ }
+    }
+
+    function log(msg, level) {
+      emit('log', { time: nowStr(), message: msg, level: level || 'info' });
+    }
+
+    function isNative(fn) {
+      try {
+        return typeof fn === 'function' &&
+          /\{\s*\[native code\]\s*\}/.test(Function.prototype.toString.call(fn));
+      } catch (e) { return false; }
+    }
+
+    function exempt(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest('[data-hexguard-allow]');
+    }
+
+    function isFormField(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest(
+        'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
+      );
+    }
+
+    function isMedia(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest('audio, video, canvas, picture');
+    }
+
+    function addListener(target, type, handler, options) {
+      target.addEventListener(type, handler, options);
+      listeners.push({ target: target, type: type, handler: handler, options: options });
+    }
+
+    /* ------------------------------------------------------------ punish */
+    function punish(reason) {
+      var t = Date.now();
+      if (t - punishState.last < config.punishWindowMs) {
+        punishState.strikes++;
+        if (punishState.strikes < config.punishStrikes) return;
+      } else {
+        punishState.strikes = 1;
+      }
+      punishState.last = t;
+
+      emit('punish', { reason: reason, time: t });
+      log('PUNISH: ' + reason, 'error');
+
+      if (config.devtoolsDetect === 'punish') {
+        try {
+          document.documentElement.innerHTML = '';
+          window.location.reload();
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    /* ------------------------------------------------------ DevTools watch */
+    function startAntiDevTools() {
+      if (status.devtools || config.devtoolsDetect === 'off') return;
+      status.devtools = true;
+
+      var TOL_MS       = 150;
+      var VIEWPORT_TOL = 240;
+      var strikes      = 0;
+
+      function tick() {
+        if (document.hidden) return;
+
+        /* Spoof detection: primitives we rely on were patched. */
+        if (!isNative(Date.now) ||
+            !isNative(window.eval) ||
+            !isNative(Function.prototype.toString)) {
+          log('runtime tampering detected', 'warn');
+          if (config.devtoolsDetect === 'punish') punish('runtime tampering detected');
+          return;
+        }
+
+        /* `debugger` only pauses when a debugger is attached. */
+        var t0 = performance.now();
+        // eslint-disable-next-line no-debugger
+        debugger;
+        var delta = performance.now() - t0;
+
+        var wDelta = Math.abs(window.outerWidth  - window.innerWidth);
+        var hDelta = Math.abs(window.outerHeight - window.innerHeight);
+
+        var suspicious = delta > TOL_MS ||
+                         wDelta > VIEWPORT_TOL ||
+                         hDelta > VIEWPORT_TOL;
+
+        strikes = suspicious ? strikes + 1 : Math.max(0, strikes - 1);
+
+        if (strikes >= 3) {
+          strikes = 0;
+          log('DevTools detected', 'warn');
+          if (config.devtoolsDetect === 'punish') punish('DevTools detected');
+        }
+      }
+
+      timers.push(window.setInterval(tick, 1000));
+      log('DevTools watchdog started');
+    }
+
+    /* -------------------------------------------------------------- hotkeys */
+    function startHotkeys() {
+      if (status.hotkeys || !config.hotkeys) return;
+      status.hotkeys = true;
+
+      var BLOCKED = [
+        { ctrl: false, shift: false, alt: false, meta: false, key: 'F12', code: 123, label: 'F12' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'I', code: 73,  label: 'Ctrl+Shift+I' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'J', code: 74,  label: 'Ctrl+Shift+J' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'C', code: 67,  label: 'Ctrl+Shift+C' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'K', code: 75,  label: 'Ctrl+Shift+K' },
+        { ctrl: true,  shift: false, alt: false, meta: false, key: 'U', code: 85,  label: 'Ctrl+U' },
+        { ctrl: false, shift: false, alt: true,  meta: true,  key: 'I', code: 73,  label: 'Cmd+Alt+I' },
+        { ctrl: false, shift: false, alt: true,  meta: true,  key: 'J', code: 74,  label: 'Cmd+Alt+J' },
+        { ctrl: false, shift: false, alt: true,  meta: true,  key: 'C', code: 67,  label: 'Cmd+Alt+C' }
+      ];
+
+      function match(ev, r) {
+        return r.ctrl === ev.ctrlKey && r.shift === ev.shiftKey &&
+               r.alt  === ev.altKey  && r.meta  === ev.metaKey &&
+               ((ev.key || '').toUpperCase() === r.key ||
+                ev.keyCode === r.code || ev.which === r.code);
+      }
+
+      addListener(document, 'keydown', function (ev) {
+        for (var i = 0; i < BLOCKED.length; i++) {
+          if (match(ev, BLOCKED[i])) {
+            /* preventDefault only — the app's own handlers still fire. */
+            ev.preventDefault();
+            log('blocked hotkey ' + BLOCKED[i].label);
+            return;
+          }
+        }
+      }, true);
+
+      log('hotkey lockdown active');
+    }
+
+    /* -------------------------------------------------------- context menu */
+    function startContextMenu() {
+      if (status.contextMenu || !config.contextMenu) return;
+      status.contextMenu = true;
+      addListener(document, 'contextmenu', function (ev) {
+        if (isFormField(ev.target) || exempt(ev.target)) return;
+        ev.preventDefault();
+        log('context menu blocked');
+      }, true);
+    }
+
+    /* --------------------------------------------------------------- drag */
+    function startDrag() {
+      if (status.drag || !config.drag) return;
+      status.drag = true;
+      addListener(document, 'dragstart', function (ev) {
+        if (isFormField(ev.target) || isMedia(ev.target) || exempt(ev.target)) return;
+        ev.preventDefault();
+      }, true);
+    }
+
+    /* ---------------------------------------------------------- selection */
+    function startSelection() {
+      if (status.selection || !config.selection) return;
+      status.selection = true;
+      addListener(document, 'selectstart', function (ev) {
+        if (isFormField(ev.target) || exempt(ev.target)) return;
+        ev.preventDefault();
+      }, true);
+    }
+
+    /* ------------------------------------------------------------ console */
+    function startConsoleBlackout() {
+      if (status.console || !config.consoleBlackout) return;
+      status.console = true;
+      var noop = function () { return null; };
+      var methods = [
+        'log','debug','warn','error','info','dir','dirxml','assert','table',
+        'trace','group','groupCollapsed','groupEnd','time','timeEnd','timeLog',
+        'profile','profileEnd','count','countReset'
+      ];
+      for (var i = 0; i < methods.length; i++) {
+        try { console[methods[i]] = noop; } catch (e) { /* frozen console */ }
+      }
+      log('console output blacked out');
+    }
+
+    /* -------------------------------------------------------- source noise */
+    var NOISE_SKIP = new Set([
+      'script','style','link','meta','title','textarea','input','select',
+      'option','iframe','canvas','svg','template','video','audio','picture',
+      'object','embed'
+    ]);
+
+    function rnd(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function rndStr(min, max) {
+      var a = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      var out = '', n = rnd(min, max);
+      for (var i = 0; i < n; i++) out += a.charAt(Math.floor(Math.random() * a.length));
+      return out;
+    }
+
+    function applyNoise() {
+      var body = document.body;
+      if (!body) return;
+      var els = body.querySelectorAll('*'), budget = 400;
+      for (var i = 0; i < els.length && budget > 0; i++) {
+        var el = els[i];
+        if (el.hasAttribute('data-hexguard-done')) continue;
+        if (el.closest('[data-hexguard-allow]')) continue;
+        if (NOISE_SKIP.has(el.tagName.toLowerCase())) continue;
+        el.setAttribute('data-hexguard-done', '');
+        budget--;
+
+        var ac = rnd(3, 10);
+        for (var a = 0; a < ac; a++) {
+          try { el.setAttribute(rndStr(6, 12), Math.random() < 0.5 ? rndStr(2, 8) : ''); }
+          catch (e) { /* invalid name, ignore */ }
+        }
+        var cc = rnd(1, 3);
+        for (var k = 0; k < cc; k++) {
+          try { el.classList.add(rndStr(6, 20)); } catch (e) { /* ignore */ }
+        }
+      }
+    }
+
+    function startSourceNoise() {
+      if (status.sourceNoise || !config.sourceNoise) return;
+      status.sourceNoise = true;
+      var run = function () { try { applyNoise(); } catch (e) { /* never break page */ } };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 2000 });
+      } else {
+        window.setTimeout(run, 700);
+      }
+      log('DOM source noise scheduled');
+    }
+
+    /* ----------------------------------------------------------- lifecycle */
+    function start(profile) {
+      if (profile === 'strict') {
+        config.profile = 'strict';
+        config.consoleBlackout = true;
+        config.devtoolsDetect  = 'punish';
+      }
+      if (status.started) return status;
+      status.started = true;
+      startHotkeys();
+      startContextMenu();
+      startDrag();
+      startSelection();
+      startConsoleBlackout();
+      startSourceNoise();
+      startAntiDevTools();
+      emit('start', status);
+      return status;
+    }
+
+    function stop() {
+      for (var i = 0; i < timers.length; i++) window.clearInterval(timers[i]);
+      timers.length = 0;
+      for (var j = 0; j < listeners.length; j++) {
+        var l = listeners[j];
+        try { l.target.removeEventListener(l.type, l.handler, l.options); } catch (e) { /* ignore */ }
+      }
+      listeners.length = 0;
+      status.started = false;
+      emit('stop', status);
+    }
+
+    function pause()  { stop(); }
+    function resume() { return start(); }
+
+    return {
+      config: config,
+      status: status,
+      start: start, stop: stop, pause: pause, resume: resume,
+      logEvent: log,
+      isNative: isNative,
+      randomInt: rnd, randomString: rndStr
+    };
+  })();
+
+  /* ======================================================================
+     PART 3 — EXPORT + AUTO-BOOT
+     ====================================================================== */
+  window.XSSGuard = XSSGuard;
+  window.HexGuard = HexGuard;
+
+  function boot() {
+    if (HexGuard.config.autoStart) HexGuard.start();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+
+})(window, document);
+</script>
+<script>
    document.onkeydown = function(e) {
 if(event.keyCode == 123) {
     return false;
 }
-if(e.ctrlKey && e.shiftKey && event.keyCode == 'I'.charCodeAt(0)){
+if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && e.shiftKey && event.keyCode == 'J'.charCodeAt(0)){
+if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'U'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'C'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'C'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'X'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'X'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'Y'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'Y'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'Z'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'Z'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'V'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'V'.charCodeAt(0)){
     return false;
 }
-if (event.keyCode == 67 && e.shiftKey && (e.ctrlKey || e.metaKey)){
+if (e.keyCode == 67 && e.shiftKey && (e.ctrlKey || e.metaKey)){
     return false;
 }
-if (event.keyCode == 'J'.charCodeAt(0) && e.altKey && (e.ctrlKey || e.metaKey)){
+if (e.keyCode == 'J'.charCodeAt(0) && e.altKey && (e.ctrlKey || e.metaKey)){
     return false;
 }
-if (event.keyCode == 'I'.charCodeAt(0) && e.altKey && (e.ctrlKey || e.metaKey)){
+if (e.keyCode == 'I'.charCodeAt(0) && e.altKey && (e.ctrlKey || e.metaKey)){
     return false;
 }
-if ((event.keyCode == 'V'.charCodeAt(0) && e.metaKey) || (e.metaKey && e.altKey)){
+if ((e.keyCode == 'V'.charCodeAt(0) && e.metaKey) || (e.metaKey && e.altKey)){
     return false;
 }
-if (e.ctrlKey && e.shiftKey && event.keyCode == 'C'.charCodeAt(0)){
+if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'S'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'S'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'H'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'H'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'A'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'A'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'F'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'F'.charCodeAt(0)){
     return false;
 }
-if(e.ctrlKey && event.keyCode == 'E'.charCodeAt(0)){
+if(e.ctrlKey && e.keyCode == 'E'.charCodeAt(0)){
     return false;
 }
 }
